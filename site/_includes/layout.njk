@@ -9,6 +9,7 @@
   <base href="/">
   <title>{{ title or "Book of Common Prayer" }}</title>
   <meta name="description" content="The online Book of Common Prayer. Daily Office and lectionary readings, and the rites of the 1979 prayer book.">
+  {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
   <link rel="icon" href="/favicon.ico">
   <link href="/public/fonts/font-awesome/css/font-awesome.min.css" rel="stylesheet">
   <link href="/public/css/bootstrap.min.css" rel="stylesheet">
@@ -104,6 +105,7 @@
     </div>
   </div>
   <script type="application/json" id="bcp-policy">{{ policy | json | safe }}</script>
+  <script type="application/json" id="office-bounds">{{ officeBounds | json | safe }}</script>
   <script type="module" src="/assets/site.js"></script>
 </body>
 </html>

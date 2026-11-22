@@ -1,3 +1,6 @@
+# Office and lectionary pages are one URL per day. A twenty-year window
+# is about a gigabyte of HTML, and the window moves. No need to index.
 User-agent: *
 Crawl-delay: 30
-
+Disallow: /office/
+Disallow: /lectionary/
