@@ -48,11 +48,15 @@ The `[hidden]` rule in `site/assets/site.css` keeps `!important`. Bootstrap woul
 ## What is generated
 
 - Rite pages from `rites/`, with the shared header baked in.
-- A Daily Office page for each civil date from 1 January 2024 through 31 December 2032, at `/office/YYYY/MM/DD/`. Morning and evening are anchors on that page. Readings without the prayers are at `/office/YYYY/MM/DD/readings/`.
+- A Daily Office page for each civil date in `site/_data/days.json`, at `/office/YYYY/MM/DD/`. Morning and evening are anchors on that page. Readings without the prayers are at `/office/YYYY/MM/DD/readings/`.
 - A Sunday lectionary page for each of those Sundays, Revised Common Lectionary first and the 1979 lectionary after it.
 - Collects, prefaces, canticles, the thirty-day psalter, and a holy-day list.
 
-The date index is `site/_data/days.json`. It was exported from the PHP classes `BCP\ChurchCalendar` and `BCP\DailyOffice`. Those classes are not in this tree. Rebuilding the index means using the commit that still has them. It is not a new Easter calculation. Office pages and the date form stop on 31 December 2032 because that file stops there. A later year is another export of the same index, then a rebuild. The site does not invent dates past the index.
+The date index is `site/_data/days.json`. `site/lib/calendar.js` is the church-year calendar: Easter, the Sunday table, and the daily-office id for a civil date. It follows the old `ChurchCalendar` and `DailyOffice` rules. Node runs it when the date window is refreshed. The checkout's index still runs from 1 January 2024 through 31 December 2032 until the window script is run.
+
+`tools/roll-window.mjs` keeps every date already in the index that still falls in the window, computes dates that are not in the index yet, and drops dates that have fallen outside. The window is ten years before the day the script runs through ten years after that day, widened to the Sunday at the start and the Saturday at the end. A date is computed only once. The calendar reads the clock while it builds a year, so computing the same day later can store a different season. `npm run window:check` reports the adds and drops and writes nothing. `npm run window -- --build` writes the index and runs the site build. A twice-yearly cron is written at the top of the script. The script does not commit and does not copy files to the public host. Today, the date form, and the month list take their first and last dates from the index.
+
+A build replaces `_site`. Dates that have fallen out of the window are not written. The copy onto the server has to delete files the new build does not contain, or those years stay on disk. A saved link to a date outside the window stops working.
 
 Pages embed the King James Version so they can be read with scripts turned off. The browser then asks for the translation saved in preferences. NRSV is that default. Book id 67 and above is read from the RSV chapter files when they are present.
 
@@ -98,4 +102,4 @@ Spanish collects, prefaces, and canticles are already pages. Spanish morning and
 
 ## Not in this build
 
-Spanish morning and evening prayer, feast and seasonal invitatory antiphons, and the noonday office. Morning and Evening Prayer are Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Compline is the rite page, not a dated office. Church-year dates are the exported index in `site/_data/days.json`.
+Spanish morning and evening prayer, feast and seasonal invitatory antiphons, and the noonday office. Morning and Evening Prayer are Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Compline is the rite page, not a dated office. Church-year dates are `site/_data/days.json`, maintained by `tools/roll-window.mjs`.

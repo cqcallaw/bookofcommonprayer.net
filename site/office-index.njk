@@ -7,10 +7,10 @@ permalink: /office/
 <p><a href="/office/today/">Today</a></p>
 <form id="date-form" action="/office/">
   <label for="office-date">Date</label>
-  <input id="office-date" name="date" type="date" min="2024-01-01" max="2032-12-31" required>
+  <input id="office-date" name="date" type="date" min="{{ officeBounds.start }}" max="{{ officeBounds.end }}" required>
   <button type="submit">Open</button>
 </form>
-<p>The dated list below works without JavaScript. Offices are prepared from 1 January 2024 through 31 December 2032.</p>
+<p>The dated list below works without JavaScript. Offices are prepared from {{ officeBounds.startLabel }} through {{ officeBounds.endLabel }}.</p>
 {% for month in officeMonths %}
   {% if month.m == "01" %}
     {% if not loop.first %}</ul>{% endif %}

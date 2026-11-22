@@ -7,7 +7,7 @@
   },
   "files": {
     "ignoreUnknown": true,
-    "includes": ["eleventy.config.js", "site/**/*.js", "site/assets/site.css"]
+    "includes": ["eleventy.config.js", "site/**/*.js", "site/assets/site.css", "tools/**/*.mjs"]
   },
   "formatter": {
     "enabled": true,

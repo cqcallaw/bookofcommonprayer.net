@@ -6,6 +6,8 @@
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve --port=8091",
+    "window": "node tools/roll-window.mjs",
+    "window:check": "node tools/roll-window.mjs --check",
     "check": "biome check",
     "format": "biome check --write"
   },

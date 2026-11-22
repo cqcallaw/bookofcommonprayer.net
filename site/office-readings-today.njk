@@ -10,6 +10,6 @@ permalink: /office/today/readings/
 </noscript>
 <form id="date-form" action="/office/" data-target="readings">
   <label for="office-date">Or open a date</label>
-  <input id="office-date" name="date" type="date" min="2024-01-01" max="2032-12-31" required>
+  <input id="office-date" name="date" type="date" min="{{ officeBounds.start }}" max="{{ officeBounds.end }}" required>
   <button type="submit">Open</button>
 </form>

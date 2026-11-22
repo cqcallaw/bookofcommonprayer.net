@@ -56,11 +56,39 @@ function pad(value) {
   return String(value).padStart(2, "0");
 }
 
+function readBounds() {
+  const node = document.getElementById("office-bounds");
+  if (!node) return null;
+  try {
+    const bounds = JSON.parse(node.textContent);
+    if (!bounds.start || !bounds.end) return null;
+    return bounds;
+  } catch {
+    return null;
+  }
+}
+
+function isoDate(date) {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+function inWindow(date) {
+  const bounds = readBounds();
+  if (!bounds) return false;
+  const iso = isoDate(date);
+  return iso >= bounds.start && iso <= bounds.end;
+}
+
+function outsideMessage(which) {
+  const bounds = readBounds();
+  const span = bounds ? `, ${bounds.startLabel} through ${bounds.endLabel}` : "";
+  return `${which} is outside the prepared dates${span}.`;
+}
+
 function officeUrl(date, prefs) {
-  const year = date.getFullYear();
-  if (year < 2024 || year > 2032) return null;
+  if (!inWindow(date)) return null;
   const morning = prefs.prayerAll ? !!prefs.prayerDayTime : date.getHours() < 12;
-  return `/office/${year}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}/#${morning ? "morning" : "evening"}`;
+  return `/office/${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}/#${morning ? "morning" : "evening"}`;
 }
 
 const chapterCache = new Map();
@@ -167,19 +195,18 @@ function wireToday(prefs) {
     if (url) {
       const page = url.split("#")[0];
       location.replace(path.endsWith("/readings") ? `${page}readings/` : url);
-    } else if (status)
-      status.textContent = "Today is outside the prepared years, 2024 through 2032.";
+    } else if (status) status.textContent = outsideMessage("Today");
   }
   if (path === "/lectionary/today") {
     const now = new Date();
     const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
-    const year = sunday.getFullYear();
-    if (year < 2024 || year > 2032) {
-      if (status)
-        status.textContent = "This Sunday is outside the prepared years, 2024 through 2032.";
+    if (!inWindow(sunday)) {
+      if (status) status.textContent = outsideMessage("This Sunday");
       return;
     }
-    location.replace(`/lectionary/${year}/${pad(sunday.getMonth() + 1)}/${pad(sunday.getDate())}/`);
+    location.replace(
+      `/lectionary/${sunday.getFullYear()}/${pad(sunday.getMonth() + 1)}/${pad(sunday.getDate())}/`,
+    );
   }
 }
 
