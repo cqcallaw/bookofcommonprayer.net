@@ -190,11 +190,17 @@ function wireChrome() {
 function wireToday(prefs) {
   const path = location.pathname.replace(/\/$/, "");
   const status = document.getElementById("today-status");
-  if (path === "/office/today" || path === "/office/today/readings") {
+  if (
+    path === "/office/today" ||
+    path === "/office/today/readings" ||
+    path === "/office/today/noonday"
+  ) {
     const url = officeUrl(new Date(), prefs);
     if (url) {
       const page = url.split("#")[0];
-      location.replace(path.endsWith("/readings") ? `${page}readings/` : url);
+      if (path.endsWith("/readings")) location.replace(`${page}readings/`);
+      else if (path.endsWith("/noonday")) location.replace(`${page}noonday/`);
+      else location.replace(url);
     } else if (status) status.textContent = outsideMessage("Today");
   }
   if (path === "/lectionary/today") {
@@ -221,10 +227,13 @@ function wireDateForm(prefs) {
     const chosen = new Date(year, month - 1, day, new Date().getHours(), 0, 0);
     const morning = prefs.prayerAll ? !!prefs.prayerDayTime : chosen.getHours() < 12;
     const page = `/office/${year}/${pad(month)}/${pad(day)}/`;
+    const target = form.dataset.target;
     location.href =
-      form.dataset.target === "readings"
+      target === "readings"
         ? `${page}readings/`
-        : `${page}#${morning ? "morning" : "evening"}`;
+        : target === "noonday"
+          ? `${page}noonday/`
+          : `${page}#${morning ? "morning" : "evening"}`;
   });
 }
 

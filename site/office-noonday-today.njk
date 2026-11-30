@@ -1,0 +1,15 @@
+---
+layout: layout.njk
+title: Today's Noonday Prayer
+permalink: /office/today/noonday/
+---
+<h1>Today's Noonday Prayer</h1>
+<p id="today-status">Opening Noonday Prayer for today's date.</p>
+<noscript>
+  <p>Choose the date from the <a href="/office/">list of months</a>, open that day, then follow Noonday Prayer. This page uses the clock in your browser to find today.</p>
+</noscript>
+<form id="date-form" action="/office/" data-target="noonday">
+  <label for="office-date">Or open a date</label>
+  <input id="office-date" name="date" type="date" min="{{ officeBounds.start }}" max="{{ officeBounds.end }}" required>
+  <button type="submit">Open</button>
+</form>

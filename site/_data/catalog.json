@@ -52,18 +52,20 @@
       "template": "site/holy-days.njk"
     },
     {
+      "id": "noonday",
+      "label": "Noonday Prayer",
+      "href": "/office/today/noonday/",
+      "status": "dated",
+      "template": "site/office-noonday.njk",
+      "next": "Dated Noonday is /office/YYYY/MM/DD/noonday/. The menu opens today. Three scripture sentences are in the page; scripts show one of them. The four collects stay printed. The Collect of the Day follows, in the selected rite. Spanish Noonday is not on this page."
+    },
+    {
       "id": "compline",
       "label": "Compline",
       "href": "/compline/",
       "status": "rite",
       "template": "rites/compline.phtml",
       "next": "This is the prayer-book rite at /compline/. A dated Compline is a new template next to site/_includes/office.njk plus a permalink of its own. The old app returned one of four sentences at random. Those sentences are not a page in this build."
-    },
-    {
-      "id": "noonday",
-      "label": "Noonday Prayer",
-      "status": "not-built",
-      "next": "Noonday has no page in this build. Add site/_includes/noonday.njk, give this entry an href, and add a page template under site/."
     }
   ],
   "lectionary": [

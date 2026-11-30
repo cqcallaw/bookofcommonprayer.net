@@ -7,7 +7,7 @@
 <h2>{{ office.title }}</h2>
 {% if office.color %}<h3 class="{{ office.color }}">{{ office.week }}</h3>{% elif office.week %}<p><strong>{{ office.week }}</strong></p>{% endif %}
 <p>Week of {{ office.sunday }}. Daily Office Year {{ office.year }}. Lectionary Year {{ office.lectionaryYear }}.</p>
-<p>Lessons for the morning and the evening are both listed here. The prayers are on the <a href="{{ office.path }}">Daily Office</a> page.</p>
+<p>Lessons for the morning and the evening are both listed here. The prayers are on the <a href="{{ office.path }}">Daily Office</a> page, and Noonday is <a href="{{ office.path }}noonday/">its own page</a>.</p>
 <p>
   <a href="{{ office.path }}readings/#MP">Morning Psalms</a> &nbsp;|&nbsp;
   <a href="{{ office.path }}readings/#EP">Evening Psalms</a> &nbsp;|&nbsp;
