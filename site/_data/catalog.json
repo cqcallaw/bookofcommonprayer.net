@@ -64,10 +64,10 @@
     {
       "id": "compline",
       "label": "Compline",
-      "href": "/compline/",
-      "status": "rite",
-      "template": "rites/compline.phtml",
-      "next": "This is the prayer-book rite at /compline/. A dated Compline is a new template next to site/_includes/office.njk plus a permalink of its own. The old app returned one of four sentences at random. Those sentences are not a page in this build."
+      "href": "/office/today/compline/",
+      "status": "dated",
+      "template": "site/office-compline.njk",
+      "next": "Dated Compline is /office/YYYY/MM/DD/compline/. The menu opens today, and /compline/ does too. Four scripture sentences are in the page; scripts show one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia is omitted from Ash Wednesday through Holy Saturday. Easter Season, through the Day of Pentecost, adds Alleluia, alleluia, alleluia to the Song of Simeon antiphon. Spanish Compline is not on this page."
     }
   ],
   "lectionary": [

@@ -199,14 +199,18 @@ function wireToday(prefs) {
     path === "/office/today/readings" ||
     path === "/office/today/noonday" ||
     path === "/office/today/morning" ||
-    path === "/office/today/evening"
+    path === "/office/today/evening" ||
+    path === "/office/today/compline" ||
+    path === "/compline"
   ) {
     const page = officePage(new Date());
     if (page) {
       const service =
         path === "/office/today"
           ? officeService(new Date(), prefs)
-          : path.slice("/office/today/".length);
+          : path === "/compline"
+            ? "compline"
+            : path.slice("/office/today/".length);
       location.replace(`${page}${service}/`);
     } else if (status) status.textContent = outsideMessage("Today");
   }
@@ -235,7 +239,11 @@ function wireDateForm(prefs) {
     const page = `/office/${year}/${pad(month)}/${pad(day)}/`;
     const target = form.dataset.target;
     const service =
-      target === "readings" || target === "noonday" || target === "morning" || target === "evening"
+      target === "readings" ||
+      target === "noonday" ||
+      target === "morning" ||
+      target === "evening" ||
+      target === "compline"
         ? target
         : officeService(chosen, prefs);
     location.href = `${page}${service}/`;

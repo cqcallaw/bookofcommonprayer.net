@@ -13,6 +13,8 @@ const skip = new Set([
   "bad_method",
   "lectionary_sub",
   "psalter",
+  // Dated Compline replaced this rite page. /compline/ redirects to today.
+  "compline",
 ]);
 
 function rewrite(html) {

@@ -48,7 +48,7 @@ The `[hidden]` rule in `site/assets/site.css` keeps `!important`. Bootstrap woul
 ## What is generated
 
 - Rite pages from `rites/`, with the shared header baked in.
-- A page for each civil date in `site/_data/days.json`. `/office/YYYY/MM/DD/` links to that day's offices. Morning Prayer is `/office/YYYY/MM/DD/morning/`. Evening Prayer is `/office/YYYY/MM/DD/evening/`. Noonday Prayer is `/office/YYYY/MM/DD/noonday/`. Readings without the prayers are `/office/YYYY/MM/DD/readings/`.
+- A page for each civil date in `site/_data/days.json`. `/office/YYYY/MM/DD/` links to that day's offices. Morning Prayer is `/office/YYYY/MM/DD/morning/`. Evening Prayer is `/office/YYYY/MM/DD/evening/`. Noonday Prayer is `/office/YYYY/MM/DD/noonday/`. Compline is `/office/YYYY/MM/DD/compline/`. Readings without the prayers are `/office/YYYY/MM/DD/readings/`.
 - A Sunday lectionary page for each of those Sundays, Revised Common Lectionary first and the 1979 lectionary after it.
 - Collects, prefaces, canticles, the thirty-day psalter, and a holy-day list.
 
@@ -96,10 +96,12 @@ Morning and evening wording is `site/_includes/office.njk`, `site/_includes/rite
 
 ### Another language, or Compline
 
-`site/_data/catalog.json` lists the offices and the languages. An office entry with an `href` appears in the Daily Offices menu. Compline is the rite page at `/compline/`, from `rites/compline.phtml`. A dated Compline would be a new template next to `office.njk`. Noonday is `/office/YYYY/MM/DD/noonday/`, from `site/_includes/noonday.njk`. The menu opens today's Noonday. The page keeps the three scripture sentences and, when scripts run, shows one of them. The four collects stay printed, with "or this" between them. The Collect of the Day follows, in the rite selected in preferences.
+`site/_data/catalog.json` lists the offices and the languages. An office entry with an `href` appears in the Daily Offices menu. Noonday is `/office/YYYY/MM/DD/noonday/`, from `site/_includes/noonday.njk`. The menu opens today's Noonday. The page keeps the three scripture sentences and, when scripts run, shows one of them. The four collects stay printed, with "or this" between them. The Collect of the Day follows, in the rite selected in preferences.
+
+Compline is `/office/YYYY/MM/DD/compline/`, from `site/_includes/compline.njk`. The menu opens today's Compline, and `/compline/` does the same. The page keeps the four scripture sentences and, when scripts run, shows one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia after the Gloria is omitted from Ash Wednesday through Holy Saturday. From Easter Day through the Day of Pentecost, the Song of Simeon antiphon adds "Alleluia, alleluia, alleluia." Spanish Compline is not on this page.
 
 Spanish collects, prefaces, and canticles are already pages. Spanish morning and evening prayer would be `site/_includes/office-es.njk`. The lesson citations are shared. Contemporary Spanish prefaces are already in `site/_data/prefaces_contemporary_es.json`. Add a row to `site/_data/prefacePages.js` with `which` set to `CES` to publish that page.
 
 ## Not in this build
 
-Spanish morning and evening prayer, and feast and seasonal invitatory antiphons. Morning and Evening Prayer are separate pages. Each is Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Compline is the rite page, not a dated office. Church-year dates are `site/_data/days.json`, maintained by `tools/roll-window.mjs`.
+Spanish morning and evening prayer, and feast and seasonal invitatory antiphons. Morning and Evening Prayer are separate pages. Each is Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Church-year dates are `site/_data/days.json`, maintained by `tools/roll-window.mjs`.

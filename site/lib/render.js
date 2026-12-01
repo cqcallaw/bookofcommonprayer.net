@@ -257,6 +257,23 @@ function canticleBucket(day) {
   return "ordinary";
 }
 
+// Alleluia is omitted from Ash Wednesday through Holy Saturday. The days of
+// the Last Sunday after the Epiphany share office id LE and still say it.
+// The Easter antiphon runs through the Day of Pentecost, not the weekdays after.
+function complineSeason(day) {
+  const id = String(day.office?.id || "");
+  const season = day.season || "";
+  const dow = Number(day.dow);
+  const lent =
+    season === "Lent" ||
+    season === "Holy_Week" ||
+    /^(PS|[1-5]L)$/.test(id) ||
+    (id === "LE" && dow >= 3);
+  const easter =
+    season === "Easter" || /^(R|[2-7]R)$/.test(id) || (season === "Pentecost" && dow === 0);
+  return { lent, easter, saturday: dow === 6 };
+}
+
 // Same groups as api/daily_office_comfortable_words.php for Rite II morning.
 // Evening uses one set on every day. Christmas week (1C, 2C) and Epiphany
 // Day (E) are blank in that script; they take the seasonal sentences here.
@@ -354,6 +371,7 @@ export function officeView(day) {
       lectionaryYear: day.lectionaryYear || "",
       id: day.office.id,
       path: `/office/${day.y}/${day.m}/${day.d}/`,
+      compline: complineSeason(day),
     };
   }
   const collectKey = collectIdFor(day);
@@ -390,6 +408,7 @@ export function officeView(day) {
     path: `/office/${day.y}/${day.m}/${day.d}/`,
     readings: readingsBlocks(row),
     sections,
+    compline: complineSeason(day),
   };
 }
 
