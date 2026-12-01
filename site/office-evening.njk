@@ -1,0 +1,14 @@
+---
+layout: layout.njk
+pagination:
+  data: days
+  size: 1
+  alias: day
+permalink: "/office/{{ day.y }}/{{ day.m }}/{{ day.d }}/evening/"
+robots: noindex, nofollow
+eleventyComputed:
+  title: "{{ day.title }} — Evening Prayer"
+---
+{% set office = day | officeView %}
+{% set officeWhich = "evening" %}
+{% include "office.njk" %}

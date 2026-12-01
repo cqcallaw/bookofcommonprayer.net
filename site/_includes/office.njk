@@ -1,16 +1,18 @@
-{# Dated morning and evening prayer. Readings are prepared in site/lib/render.js. #}
+{# One dated office, morning or evening. The page that includes this file sets officeWhich. Readings are prepared in site/lib/render.js. #}
 {% import "rite-ii.njk" as rite %}
 {% import "rite-i.njk" as ritei %}
 {% if office.missing %}
 <h1>{{ office.title }}</h1>
 <p>No daily office readings are stored for {{ office.week }} (year {{ office.year }}, id {{ office.id }}).</p>
+{% include "office-links.njk" %}
 {% else %}
-{#Both rites for this date. Rite II is what a browser shows when scripts are off. Rite I is in the same page and is shown when the preference is Rite I. Evening Prayer opens on the evening psalms and the Gospel. Morning Prayer opens on the morning psalms and the first two lessons. The preference “all readings” shows the rest and, in the evening, replaces the Song of Mary or Simeon with the rotated canticles. Opening sentences, the weekday collect, the prayer for mission, and the closing sentence are printed in full. Spanish offices are not on this page.#}
+{#Both rites for this office. Rite II is what a browser shows when scripts are off. Rite I is in the same page and is shown when the preference is Rite I. Evening Prayer opens on the evening psalms and the Gospel. Morning Prayer opens on the morning psalms and the first two lessons. The preference “all readings” shows the rest and, in the evening, replaces the Song of Mary or Simeon with the rotated canticles. Opening sentences, the weekday collect, the prayer for mission, and the closing sentence are printed in full. Spanish offices are not on this page.#}
 <h1>{{ office.title }}</h1>
 {% if office.color %}<h3 class="{{ office.color }}">{{ office.week }}</h3>{% elif office.week %}<p><strong>{{ office.week }}</strong></p>{% endif %}
 <p>Week of {{ office.sunday }}. Daily Office Year {{ office.year }}. Lectionary Year {{ office.lectionaryYear }}.</p>
-<p><a href="{{ office.path }}#morning">Morning Prayer</a> &nbsp;|&nbsp; <a href="{{ office.path }}#evening">Evening Prayer</a> &nbsp;|&nbsp; <a href="{{ office.path }}noonday/">Noonday Prayer</a> &nbsp;|&nbsp; <a href="{{ office.path }}readings/">Readings only</a></p>
+{% include "office-links.njk" %}
 {% for section in office.sections %}
+{% if section.id == officeWhich %}
 <section id="{{ section.id }}">
 <h2>Daily {{ section.title }}</h2>
 {% if section.id == "evening" %}
@@ -118,5 +120,6 @@
 <div data-rite="ii">{{ rite.closing(section.easter) }}</div>
 <div data-rite="i" hidden>{{ ritei.closing(section.easter) }}</div>
 </section>
+{% endif %}
 {% endfor %}
 {% endif %}

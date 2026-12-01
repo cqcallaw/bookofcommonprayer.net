@@ -85,10 +85,14 @@ function outsideMessage(which) {
   return `${which} is outside the prepared dates${span}.`;
 }
 
-function officeUrl(date, prefs) {
+function officePage(date) {
   if (!inWindow(date)) return null;
+  return `/office/${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}/`;
+}
+
+function officeService(date, prefs) {
   const morning = prefs.prayerAll ? !!prefs.prayerDayTime : date.getHours() < 12;
-  return `/office/${date.getFullYear()}/${pad(date.getMonth() + 1)}/${pad(date.getDate())}/#${morning ? "morning" : "evening"}`;
+  return morning ? "morning" : "evening";
 }
 
 const chapterCache = new Map();
@@ -193,14 +197,17 @@ function wireToday(prefs) {
   if (
     path === "/office/today" ||
     path === "/office/today/readings" ||
-    path === "/office/today/noonday"
+    path === "/office/today/noonday" ||
+    path === "/office/today/morning" ||
+    path === "/office/today/evening"
   ) {
-    const url = officeUrl(new Date(), prefs);
-    if (url) {
-      const page = url.split("#")[0];
-      if (path.endsWith("/readings")) location.replace(`${page}readings/`);
-      else if (path.endsWith("/noonday")) location.replace(`${page}noonday/`);
-      else location.replace(url);
+    const page = officePage(new Date());
+    if (page) {
+      const service =
+        path === "/office/today"
+          ? officeService(new Date(), prefs)
+          : path.slice("/office/today/".length);
+      location.replace(`${page}${service}/`);
     } else if (status) status.textContent = outsideMessage("Today");
   }
   if (path === "/lectionary/today") {
@@ -225,15 +232,13 @@ function wireDateForm(prefs) {
     if (!value) return;
     const [year, month, day] = String(value).split("-").map(Number);
     const chosen = new Date(year, month - 1, day, new Date().getHours(), 0, 0);
-    const morning = prefs.prayerAll ? !!prefs.prayerDayTime : chosen.getHours() < 12;
     const page = `/office/${year}/${pad(month)}/${pad(day)}/`;
     const target = form.dataset.target;
-    location.href =
-      target === "readings"
-        ? `${page}readings/`
-        : target === "noonday"
-          ? `${page}noonday/`
-          : `${page}#${morning ? "morning" : "evening"}`;
+    const service =
+      target === "readings" || target === "noonday" || target === "morning" || target === "evening"
+        ? target
+        : officeService(chosen, prefs);
+    location.href = `${page}${service}/`;
   });
 }
 

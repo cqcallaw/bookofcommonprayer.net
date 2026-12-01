@@ -48,7 +48,7 @@ The `[hidden]` rule in `site/assets/site.css` keeps `!important`. Bootstrap woul
 ## What is generated
 
 - Rite pages from `rites/`, with the shared header baked in.
-- A Daily Office page for each civil date in `site/_data/days.json`, at `/office/YYYY/MM/DD/`. Morning and evening are anchors on that page. Readings without the prayers are at `/office/YYYY/MM/DD/readings/`.
+- A page for each civil date in `site/_data/days.json`. `/office/YYYY/MM/DD/` links to that day's offices. Morning Prayer is `/office/YYYY/MM/DD/morning/`. Evening Prayer is `/office/YYYY/MM/DD/evening/`. Noonday Prayer is `/office/YYYY/MM/DD/noonday/`. Readings without the prayers are `/office/YYYY/MM/DD/readings/`.
 - A Sunday lectionary page for each of those Sundays, Revised Common Lectionary first and the 1979 lectionary after it.
 - Collects, prefaces, canticles, the thirty-day psalter, and a holy-day list.
 
@@ -90,9 +90,9 @@ Codes listed under `copyrighted` in `policy.json` stay out of git. `site/bible/`
 
 ### The look of a page
 
-The header, footer, and menu are `site/_includes/layout.njk`. Menu entries come from `site/_data/catalog.json`. The blue theme is `public/themes/bcp/css/theme-blue-2.css`. Small adjustments are `site/assets/site.css`.
+The header, footer, and menu are `site/_includes/layout.njk`. Menu entries come from `site/_data/catalog.json`. The blue theme is `public/themes/bcp/css/theme-blue-2.css`. Small adjustments are `site/assets/site.css`. Each page ends with a link back to the top.
 
-Morning and evening wording is `site/_includes/office.njk`, `site/_includes/rite-ii.njk`, and `site/_includes/rite-i.njk`. Sunday headings are `site/_includes/lectionary.njk`. Which lessons are chosen is still `site/lib/render.js`. The canticle tables for both rites are in that file.
+Morning and evening wording is `site/_includes/office.njk`, `site/_includes/rite-ii.njk`, and `site/_includes/rite-i.njk`. Each office is its own page. Sunday headings are `site/_includes/lectionary.njk`. Which lessons are chosen is still `site/lib/render.js`. The canticle tables for both rites are in that file.
 
 ### Another language, or Compline
 
@@ -102,4 +102,4 @@ Spanish collects, prefaces, and canticles are already pages. Spanish morning and
 
 ## Not in this build
 
-Spanish morning and evening prayer, and feast and seasonal invitatory antiphons. Morning and Evening Prayer are Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Compline is the rite page, not a dated office. Church-year dates are `site/_data/days.json`, maintained by `tools/roll-window.mjs`.
+Spanish morning and evening prayer, and feast and seasonal invitatory antiphons. Morning and Evening Prayer are separate pages. Each is Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, and closing sentence, and, when scripts run, shows one of each, chosen on each load. Sunday, Friday, and Saturday keep their single appointed collect. An ordinary weekday prints the three invitatory antiphons. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Compline is the rite page, not a dated office. Church-year dates are `site/_data/days.json`, maintained by `tools/roll-window.mjs`.

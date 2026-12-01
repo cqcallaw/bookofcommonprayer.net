@@ -10,4 +10,9 @@ eleventyComputed:
   title: "{{ day.title }} — Daily Office"
 ---
 {% set office = day | officeView %}
-{% include "office.njk" %}
+<h1>{{ office.title }}</h1>
+{% if office.color %}<h3 class="{{ office.color }}">{{ office.week }}</h3>{% elif office.week %}<p><strong>{{ office.week }}</strong></p>{% endif %}
+{% if office.sunday %}<p>Week of {{ office.sunday }}. Daily Office Year {{ office.year }}. Lectionary Year {{ office.lectionaryYear }}.</p>{% endif %}
+{% if office.missing %}<p>No daily office readings are stored for {{ office.week }} (year {{ office.year }}, id {{ office.id }}).</p>{% endif %}
+<p>Choose one office.</p>
+{% include "office-links.njk" %}

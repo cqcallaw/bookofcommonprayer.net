@@ -1,5 +1,5 @@
 {
-  "howTo": "Daily Offices in the menu are the entries below that have an href. Morning and evening wording is site/_includes/office.njk. Spoken Rite II is site/_includes/rite-ii.njk. A new language lists its pages here and adds a template beside office.njk. Lesson citations stay in site/_data/daily_office.json.",
+  "howTo": "Daily Offices in the menu are the entries below that have an href. Morning and evening wording is site/_includes/office.njk. Each is its own page. Spoken Rite II is site/_includes/rite-ii.njk. A new language lists its pages here and adds a template beside office.njk. Lesson citations stay in site/_data/daily_office.json.",
   "offices": [
     {
       "id": "today",
@@ -26,16 +26,18 @@
     {
       "id": "morning",
       "label": "Morning Prayer",
+      "href": "/office/today/morning/",
       "status": "dated",
-      "template": "site/_includes/office.njk",
-      "anchor": "#morning"
+      "template": "site/office-morning.njk",
+      "next": "Dated Morning Prayer is /office/YYYY/MM/DD/morning/. The menu opens today. Rite I and Rite II are on this page."
     },
     {
       "id": "evening",
       "label": "Evening Prayer",
+      "href": "/office/today/evening/",
       "status": "dated",
-      "template": "site/_includes/office.njk",
-      "anchor": "#evening"
+      "template": "site/office-evening.njk",
+      "next": "Dated Evening Prayer is /office/YYYY/MM/DD/evening/. The menu opens today. Rite I and Rite II are on this page."
     },
     {
       "id": "psalter",

@@ -348,8 +348,12 @@ export function officeView(day) {
       missing: true,
       title: day.title,
       week,
+      color,
+      sunday: day.sunday,
       year: day.office.year,
+      lectionaryYear: day.lectionaryYear || "",
       id: day.office.id,
+      path: `/office/${day.y}/${day.m}/${day.d}/`,
     };
   }
   const collectKey = collectIdFor(day);

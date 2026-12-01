@@ -3,12 +3,11 @@
    scripts show one of them. The four collects stay printed, with "or this"
    between them, because the officiant chooses. #}
 {% import "rite-ii.njk" as rite %}
-{% set path = "/office/" ~ day.y ~ "/" ~ day.m ~ "/" ~ day.d ~ "/" %}
 {% set lent = office.sections[0].lent if office.sections else false %}
 <h1>{{ office.title }}</h1>
 {% if office.color %}<h3 class="{{ office.color }}">{{ office.week }}</h3>{% elif office.week %}<p><strong>{{ office.week }}</strong></p>{% endif %}
 {% if office.sunday %}<p>Week of {{ office.sunday }}. Daily Office Year {{ office.year }}. Lectionary Year {{ office.lectionaryYear }}.</p>{% endif %}
-<p><a href="{{ path }}#morning">Morning Prayer</a> &nbsp;|&nbsp; <a href="{{ path }}#evening">Evening Prayer</a> &nbsp;|&nbsp; <a href="{{ path }}noonday/">Noonday Prayer</a> &nbsp;|&nbsp; <a href="{{ path }}readings/">Readings only</a></p>
+{% include "office-links.njk" %}
 <section id="noonday">
 <h2>Daily Noonday Prayer</h2>
 <p><em>Officiant:</em> O God, make speed to save us.<br>

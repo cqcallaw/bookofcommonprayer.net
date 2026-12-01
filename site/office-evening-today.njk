@@ -1,0 +1,15 @@
+---
+layout: layout.njk
+title: Today's Evening Prayer
+permalink: /office/today/evening/
+---
+<h1>Today's Evening Prayer</h1>
+<p id="today-status">Opening Evening Prayer for today's date.</p>
+<noscript>
+  <p>Choose the date from the <a href="/office/">list of months</a>, open that day, then follow Evening Prayer. This page uses the clock in your browser to find today.</p>
+</noscript>
+<form id="date-form" action="/office/" data-target="evening">
+  <label for="office-date">Or open a date</label>
+  <input id="office-date" name="date" type="date" min="{{ officeBounds.start }}" max="{{ officeBounds.end }}" required>
+  <button type="submit">Open</button>
+</form>

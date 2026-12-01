@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {# "/" lets a rite link to another rite by slug. A bare "#morning" is resolved
+  {# "/" lets a rite link to another rite by slug. A bare "#id" is resolved
      against this base and opens the home page, so in-page links include their path. #}
   <base href="/">
   <title>{{ title or "Book of Common Prayer" }}</title>
@@ -76,6 +76,7 @@
     <div class="wrapper-body">
       <div class="container" id="maincontainer">
         {{ content | safe }}
+        <p class="back-to-top"><a href="{{ page.url }}#theTop"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em> Back to top</a></p>
       </div>
     </div>
     <div class="section footer">
