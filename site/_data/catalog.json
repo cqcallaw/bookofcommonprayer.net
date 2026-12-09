@@ -10,7 +10,7 @@
     },
     {
       "id": "today-readings",
-      "label": "Today's Office: Readings Only",
+      "label": "Today's Readings",
       "href": "/office/readings/",
       "status": "dated",
       "template": "site/office-readings.njk",
@@ -43,7 +43,7 @@
     },
     {
       "id": "order-for-evening",
-      "label": "Order of Worship for the Evening",
+      "label": "Order for the Evening",
       "href": "/office/order-for-evening/",
       "status": "dated",
       "template": "site/office-order-for-evening.njk",
@@ -67,7 +67,7 @@
     },
     {
       "id": "devotions",
-      "label": "Daily Devotions for Individuals and Families",
+      "label": "Daily Devotions",
       "href": "/office/devotions/",
       "status": "dated",
       "template": "site/office-devotions.njk",

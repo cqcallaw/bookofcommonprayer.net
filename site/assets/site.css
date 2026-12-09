@@ -174,6 +174,23 @@ pre {
   text-decoration: underline;
 }
 
+.office-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.5rem;
+  font-size: clamp(13px, 0.9em, 16px);
+  line-height: 1.4;
+  margin: 0.5rem 0 1rem;
+}
+
+.office-links .sep {
+  color: #999;
+}
+
+#maincontainer .office-links a {
+  white-space: nowrap;
+}
+
 /* Header and navigation */
 
 #header .navbar-inverse {
@@ -231,6 +248,7 @@ pre {
   height: 92px;
   padding: 0 20px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 #header .navbar-nav > li > a:focus,
@@ -256,10 +274,12 @@ pre {
   color: #111;
   font-size: 13px;
   font-weight: 700;
-  line-height: 42px;
-  height: 42px;
-  padding: 0 24px 0 20px;
+  line-height: 1.35;
+  min-height: 42px;
+  height: auto;
+  padding: 11px 24px 11px 20px;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 #header .navbar-nav > .open > a:hover,
@@ -369,9 +389,11 @@ pre {
   }
 
   #header .navbar-nav > li > a {
-    height: 50px;
-    line-height: 50px;
-    padding: 0 20px;
+    height: auto;
+    min-height: 48px;
+    line-height: 1.35;
+    padding: 14px 44px 14px 20px;
+    white-space: normal;
   }
 
   #header .navbar-nav > li + li {
@@ -401,8 +423,9 @@ pre {
 
   #header .navbar-inverse .navbar-nav .open .dropdown-menu > li > a {
     color: #111;
-    padding: 0 20px 0 32px;
+    padding: 11px 20px 11px 32px;
     border-bottom: 1px solid #efeeec;
+    white-space: normal;
   }
 
   #header .navbar-inverse .navbar-nav .open .dropdown-menu > li > a:hover,
