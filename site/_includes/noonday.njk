@@ -1,0 +1,163 @@
+{# Noonday Prayer. Date, Lent Alleluia, and the Collect of the Day are filled
+   in by site/assets/site.js. The three scripture sentences are the whole set
+   from the old noonday service, and scripts show one of them. The four
+   collects stay printed, with "or this" between them, because the officiant
+   chooses. #}
+{% import "rite-ii.njk" as rite %}
+<div data-office-page="noonday">
+<h1 data-slot="title">Daily Noonday Prayer</h1>
+<div data-slot="week"></div>
+<p data-slot="meta"></p>
+{% include "office-links.njk" %}
+<noscript><p>JavaScript is required to load the calendar and Collect of the Day for this date.</p></noscript>
+<section id="noonday">
+<h2>Daily Noonday Prayer</h2>
+<p><em>Officiant:</em> O God, make speed to save us.<br>
+<em>People:</em> O Lord, make haste to help us.</p>
+<p><em>Officiant and People</em></p>
+{{ rite.gloria() }}
+<p data-cond="not-lent"><strong>Alleluia.</strong></p>
+<p><em>A suitable hymn may be sung.</em></p>
+<p><em>One or more of the following Psalms is sung or said.</em></p>
+<p><strong>Psalm 119:105-112</strong> <em>Lucerna pedibus meis</em></p>
+<pre><sup>105</sup> Your word is a lantern to my feet *
+ and a light upon my path.
+
+<sup>106</sup> I have sworn and am determined *
+ to keep your righteous judgments.
+
+<sup>107</sup> I am deeply troubled; *
+ preserve my life, O Lord, according to your word.
+
+<sup>108</sup> Accept, O LORD, the willing tribute of my lips, *
+ and teach me your judgments.
+
+<sup>109</sup> My life is always in my hand, *
+ yet I do not forget your law.
+
+<sup>110</sup> The wicked have set a trap for me, *
+ but I have not strayed from your commandments.
+
+<sup>111</sup> Your decrees are my inheritance for ever; *
+ truly, they are the joy of my heart.
+
+<sup>112</sup> I have applied my heart to fulfill your statutes *
+ for ever and to the end.</pre>
+<p><strong>Psalm 121</strong> <em>Levavi oculos</em></p>
+<pre><sup>1</sup> I lift up my eyes to the hills; *
+ from where is my help to come?
+
+<sup>2</sup> My help comes from the LORD, *
+ the maker of heaven and earth.
+
+<sup>3</sup> He will not let your foot be moved *
+ and he who watches over you will not fall asleep.
+
+<sup>4</sup> Behold, he who keeps watch over Israel *
+ shall neither slumber nor sleep;
+
+<sup>5</sup> The LORD himself watches over you; *
+ the LORD is your shade at your right hand,
+
+<sup>6</sup> So that the sun shall not strike you by day, *
+ nor the moon by night.
+
+<sup>7</sup> The LORD shall preserve you from all evil; *
+ it is he who shall keep you safe.
+
+<sup>8</sup> The LORD shall watch over your going out and your coming in, *
+ from this time forth for evermore.</pre>
+<p><strong>Psalm 126</strong> <em>In convertendo</em></p>
+<pre><sup>1</sup> When the LORD restored the fortunes of Zion, *
+ then were we like those who dream.
+
+<sup>2</sup> Then was our mouth filled with laughter, *
+ and our tongue with shouts of joy.
+
+<sup>3</sup> Then they said among the nations, *
+ "The LORD has done great things for them."
+
+<sup>4</sup> The LORD has done great things for us, *
+ and we are glad indeed.
+
+<sup>5</sup> Restore our fortunes, O LORD, *
+ like the watercourses of the Negev.
+
+<sup>6</sup> Those who sowed with tears *
+ will reap with songs of joy.
+
+<sup>7</sup> Those who go out weeping, carrying the seed, *
+ will come again with joy, shouldering their sheaves.</pre>
+<p><em>At the end of the Psalms is sung or said</em></p>
+{{ rite.gloria() }}
+<p><em>The following, or some other suitable passage of Scripture, is read</em></p>
+<div data-opening="noonday-scripture">
+<p data-sentence>The love of God has been poured into our hearts through the Holy Spirit that has been given to us. <em>Romans 5:5</em></p>
+<p data-sentence-or><em>or this</em></p>
+<p data-sentence>If anyone is in Christ he is a new creation; the old has passed away, behold the new has come. All this is from God, who through Christ reconciled us to himself and gave us the ministry of reconciliation. <em>2 Corinthians 5:17-18</em></p>
+<p data-sentence-or><em>or this</em></p>
+<p data-sentence>From the rising of the sun to its setting my Name shall be great among the nations, and in every place incense shall be offered to my Name, and a pure offering; for my Name shall be great among the nations, says the Lord of Hosts. <em>Malachi 1:11</em></p>
+</div>
+<p><em>People:</em> Thanks be to God.</p>
+<p><em>A meditation, silent or spoken, may follow.</em></p>
+<p><em>The Officiant then begins the Prayers</em></p>
+<p><em>Officiant and People</em><br>
+Lord, have mercy.<br>
+Christ, have mercy.<br>
+Lord, have mercy.</p>
+<div class="row paired-choice">
+  <div class="col-md-5">
+<pre>Our Father, who art in heaven,
+ hallowed be thy Name,
+ thy kingdom come,
+ thy will be done,
+ on earth as it is in heaven.
+Give us this day our daily bread.
+And forgive us our trespasses,
+ as we forgive those
+ who trespass against us.
+And lead us not into temptation,
+ but deliver us from evil.
+For thine is the kingdom,
+ and the power, and the glory,
+ for ever and ever. Amen.</pre>
+  </div>
+  <div class="col-md-2 paired-or">-OR-</div>
+  <div class="col-md-5">
+<pre>Our Father in heaven,
+ hallowed be your Name,
+ your kingdom come,
+ your will be done,
+ on earth as in heaven.
+Give us today our daily bread.
+Forgive us our sins
+ as we forgive those
+ who sin against us.
+Save us from the time of trial,
+ and deliver us from evil.
+For the kingdom, the power,
+ and the glory are yours,
+ now and for ever. Amen.</pre>
+  </div>
+</div>
+<p><em>Officiant:</em> Lord, hear our prayer;<br>
+<em>People:</em> And let our cry come to you.<br>
+<em>Officiant:</em> Let us pray.</p>
+<p><em>The Officiant then says one of the following Collects. If desired, the Collect of the Day may be used.</em></p>
+<p>Heavenly Father, send your Holy Spirit into our hearts, to direct and rule us according to your will, to comfort us in all our afflictions, to defend us from all error, and to lead us into all truth; through Jesus Christ our Lord. <em class="response">Amen.</em></p>
+<p><em>or this</em></p>
+<p>Blessed Savior, at this hour you hung upon the cross, stretching out your loving arms: Grant that all the peoples of the earth may look to you and be saved; for your tender mercies' sake. <em class="response">Amen.</em></p>
+<p><em>or this</em></p>
+<p>Almighty Savior, who at noonday called your servant Saint Paul to be an apostle to the Gentiles: We pray you to illumine the world with the radiance of your glory, that all nations may come and worship you; for you live and reign for ever and ever. <em class="response">Amen.</em></p>
+<p><em>or this</em></p>
+<p>Lord Jesus Christ, you said to your apostles, "Peace I give to you; my peace I leave with you:" Regard not our sins, but the faith of your Church, and give to us the peace and unity of that heavenly city, where with the Father and the Holy Spirit you live and reign, now and for ever. <em class="response">Amen.</em></p>
+<h3>The Collect of the Day</h3>
+<div data-slot="collect-missing" hidden><p><em>No collect of the day is stored for this date.</em></p></div>
+<div data-rite="ii" data-slot="collect-ii"></div>
+<div data-rite="i" data-slot="collect-i"></div>
+<p><em>Free intercessions may be offered.</em></p>
+<p><em>The service concludes as follows</em></p>
+<p><em>Officiant:</em> Let us bless the Lord.<br>
+<em>People:</em> Thanks be to God.</p>
+</section>
+</div>

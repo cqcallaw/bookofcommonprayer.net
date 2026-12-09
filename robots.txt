@@ -1,0 +1,9 @@
+# Keep raw JSON data, search results, and dated query-string URLs out of
+# search indexes and bulk crawls while allowing the main site pages.
+User-agent: *
+Crawl-delay: 10
+Disallow: /bible/
+Disallow: /data/
+Disallow: /search/
+Disallow: /office/*?
+Disallow: /lectionary/*?

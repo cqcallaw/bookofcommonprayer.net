@@ -1,0 +1,132 @@
+{# One office shell, morning or evening. The page that includes this file sets
+   officeWhich. Date, seasonal choices, canticles, collects, and readings are
+   filled in by site/assets/site.js using site/lib/calendar.js and
+   site/lib/liturgy.js. #}
+{% import "rite-ii.njk" as rite %}
+{% import "rite-i.njk" as ritei %}
+{% set officeTitle = "Morning Prayer" if officeWhich == "morning" else "Evening Prayer" %}
+<div data-office-page="{{ officeWhich }}">
+<h1 data-slot="title">Daily {{ officeTitle }}</h1>
+<div data-slot="week"></div>
+<p data-slot="meta"></p>
+{% include "office-links.njk" %}
+<noscript><p>JavaScript is required to load the calendar and readings for this date.</p></noscript>
+<div data-slot="missing" hidden></div>
+<section id="{{ officeWhich }}" data-office-body>
+<h2>Daily {{ officeTitle }}</h2>
+{% if officeWhich == "evening" %}
+<div data-rite="ii">{{ rite.openingSentences("evening") }}</div>
+<div data-rite="i">{{ ritei.openingSentences("evening") }}</div>
+<div data-rite="ii">{{ rite.confession("evening") }}</div>
+<div data-rite="i">{{ ritei.confession("evening") }}</div>
+<h3>The Invitatory and Psalter</h3>
+<em>All stand</em><br>
+<em>Officiant:</em> O God, make speed to save us.<br/>
+<em>People:</em> O Lord, make haste to help us.<br/>
+<em>Officiant and People:</em></p>
+<div data-rite="ii">{{ rite.gloria() }}</div>
+<div data-rite="i">{{ ritei.gloria() }}</div>
+<div data-rite="ii">{{ rite.phos() }}</div>
+<div data-rite="i">{{ ritei.phos() }}</div>
+<p><em>then follows</em></p>
+<h4>The Psalm or Psalms Appointed</h4>
+<div data-when="all">
+<div data-slot="other-psalms"></div>
+</div>
+<div data-slot="psalms"></div>
+<p><em>At the end of the Psalms is sung or said</em></p>
+<div data-rite="ii">{{ rite.gloria() }}</div>
+<div data-rite="i">{{ ritei.gloria() }}</div>
+<div data-when="all">
+<h3>The Lessons</h3>
+<div data-slot="ot"></div>
+<div data-rite="ii" data-slot="canticle-first"></div>
+<div data-rite="i" data-slot="canticle-first-i"></div>
+<div data-slot="nt"></div>
+<div data-rite="ii" data-slot="canticle-second"></div>
+<div data-rite="i" data-slot="canticle-second-i"></div>
+</div>
+<div id="evening-lessons">
+<h3 id="evening-gospel">The Gospel Reading</h3>
+<div data-slot="gospel"></div>
+{{ rite.word() }}
+</div>
+<div data-when="time">
+<div data-rite="ii">{{ rite.magnificatOrNunc() }}</div>
+<div data-rite="i">{{ ritei.magnificatOrNunc() }}</div>
+</div>
+{% else %}
+{% for season in ["advent", "christmas", "epiphany", "lent", "holyweek", "easter", "trinity", "ordinary"] %}
+<div data-opening-season="{{ season }}" hidden>
+<div data-rite="ii">{{ rite.openingSentences(season) }}</div>
+<div data-rite="i">{{ ritei.openingSentences(season) }}</div>
+</div>
+{% endfor %}
+<div data-rite="ii">{{ rite.confession("morning") }}</div>
+<div data-rite="i">{{ ritei.confession("morning") }}</div>
+<p><strong>The Invitatory and Psalter</strong></p>
+<div data-rite="ii">
+<p><em>All stand</em><br>
+<em>Officiant:</em> Lord, open our lips.<br>
+<em>People:</em> And our mouth shall proclaim your praise.</p>
+{{ rite.gloria() }}
+</div>
+<div data-rite="i">
+<p><em>All stand</em><br>
+<em>Officiant:</em> O Lord, open thou our lips.<br>
+<em>People:</em> And our mouth shall show forth thy praise.</p>
+{{ ritei.gloria() }}
+</div>
+<p data-cond="not-lent"><em>Except in Lent,</em> Alleluia <em>may be added.</em></p>
+{% for antiphonSeason in ["advent", "incarnation", "epiphany", "lent", "easter", "ascension", "pentecost", "trinity", "ordinary"] %}
+<div data-antiphon-season="{{ antiphonSeason }}" hidden>
+<div data-rite="ii">{{ rite.antiphon(antiphonSeason) }}</div>
+<div data-rite="i">{{ ritei.antiphon(antiphonSeason) }}</div>
+</div>
+{% endfor %}
+<div data-rite="ii">{{ rite.venite() }}</div>
+<div data-rite="i">{{ ritei.venite() }}</div>
+<h3 id="morning-psalms">The Psalm or Psalms Appointed</h3>
+<div data-slot="psalms"></div>
+<div data-when="all">
+<div data-slot="other-psalms"></div>
+</div>
+<p><em>At the end of the Psalms is sung or said</em></p>
+<div data-rite="ii">{{ rite.gloria() }}</div>
+<div data-rite="i">{{ ritei.gloria() }}</div>
+<h3 id="morning-lessons">The Lessons</h3>
+<div data-slot="ot"></div>
+<div data-rite="ii" data-slot="canticle-first"></div>
+<div data-rite="i" data-slot="canticle-first-i"></div>
+<div data-slot="nt"></div>
+<div data-rite="ii" data-slot="canticle-second"></div>
+<div data-rite="i" data-slot="canticle-second-i"></div>
+<div data-when="all">
+<p><strong>The Gospel Reading</strong></p>
+<div data-slot="gospel"></div>
+</div>
+{% endif %}
+<div data-rite="ii">{{ rite.creed() }}</div>
+<div data-rite="i">{{ ritei.creed() }}</div>
+<h3>The Prayers</h3>
+<em>The People stand or kneel</em></p>
+<div data-rite="ii">{{ rite.lordsPrayers() }}</div>
+<div data-rite="i">{{ ritei.lordsPrayers() }}</div>
+<div data-rite="ii">{{ rite.suffrages(officeWhich) }}</div>
+<div data-rite="i">{{ ritei.suffrages(officeWhich) }}</div>
+<p><em>The Officiant then says the following Collects</em></p>
+<h3>The Collect of the Day</h3>
+<div class="collect" data-rite="ii" data-slot="collect-ii"></div>
+<div class="collect" data-rite="i" data-slot="collect-i"></div>
+{% for dowKey in ["0", "5", "6", "weekday"] %}
+<div data-dow-collect="{{ dowKey }}" hidden>
+<div data-rite="ii">{{ rite.fixedCollect(officeWhich, dowKey) }}</div>
+<div data-rite="i">{{ ritei.fixedCollect(officeWhich, dowKey) }}</div>
+</div>
+{% endfor %}
+<div data-rite="ii">{{ rite.mission(officeWhich) }}</div>
+<div data-rite="i">{{ ritei.mission(officeWhich) }}</div>
+<div data-rite="ii">{{ rite.closing() }}</div>
+<div data-rite="i">{{ ritei.closing() }}</div>
+</section>
+</div>

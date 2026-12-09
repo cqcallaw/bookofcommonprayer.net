@@ -1,0 +1,126 @@
+{
+  "howTo": "Daily Offices in the menu are the entries below that have an href. Morning and evening wording is site/_includes/office.njk. Each is its own page. Spoken Rite II is site/_includes/rite-ii.njk. A new language lists its pages here and adds a template beside office.njk. Lesson citations stay in site/_data/daily_office.json.",
+  "offices": [
+    {
+      "id": "today",
+      "label": "Today's Office",
+      "href": "/office/today/",
+      "status": "dated",
+      "template": "site/office-today.njk"
+    },
+    {
+      "id": "today-readings",
+      "label": "Today's Office: Readings Only",
+      "href": "/office/readings/",
+      "status": "dated",
+      "template": "site/office-readings.njk",
+      "next": "Psalms and lessons for the date, without the prayers. Accepts ?date=YYYY-MM-DD and defaults to today."
+    },
+    {
+      "id": "by-date",
+      "label": "Daily Office by Date",
+      "href": "/office/",
+      "status": "index",
+      "template": "site/office-index.njk"
+    },
+    {
+      "id": "morning",
+      "label": "Morning Prayer",
+      "href": "/office/morning/",
+      "status": "dated",
+      "template": "site/office-morning.njk",
+      "dividerBefore": true,
+      "headerBefore": "The Offices",
+      "next": "Morning Prayer at /office/morning/ (or ?date=YYYY-MM-DD). Rite I and Rite II are on this page."
+    },
+    {
+      "id": "noonday",
+      "label": "Noonday Prayer",
+      "href": "/office/noonday/",
+      "status": "dated",
+      "template": "site/office-noonday.njk",
+      "next": "Noonday Prayer at /office/noonday/ (or ?date=YYYY-MM-DD). Three scripture sentences are in the page; scripts show one of them. The four collects stay printed. The Collect of the Day follows, in the selected rite. Spanish Noonday is not on this page."
+    },
+    {
+      "id": "order-for-evening",
+      "label": "Order of Worship for the Evening",
+      "href": "/office/order-for-evening/",
+      "status": "dated",
+      "template": "site/office-order-for-evening.njk",
+      "next": "An Order of Worship for the Evening at /office/order-for-evening/ (or ?date=YYYY-MM-DD / ?YYYY-MM-DD), selecting the seasonal greeting, Prayer for Light (with Rite I/II following preferences), and Easter dismissal for the date."
+    },
+    {
+      "id": "evening",
+      "label": "Evening Prayer",
+      "href": "/office/evening/",
+      "status": "dated",
+      "template": "site/office-evening.njk",
+      "next": "Evening Prayer at /office/evening/ (or ?date=YYYY-MM-DD). Rite I and Rite II are on this page."
+    },
+    {
+      "id": "compline",
+      "label": "Compline",
+      "href": "/office/compline/",
+      "status": "dated",
+      "template": "site/office-compline.njk",
+      "next": "Compline at /office/compline/ (or ?date=YYYY-MM-DD); /compline/ redirects there. Four scripture sentences are in the page; scripts show one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia is omitted from Ash Wednesday through Holy Saturday. Easter Season, through the Day of Pentecost, adds Alleluia, alleluia, alleluia to the Song of Simeon antiphon. Spanish Compline is not on this page."
+    },
+    {
+      "id": "devotions",
+      "label": "Daily Devotions for Individuals and Families",
+      "href": "/office/devotions/",
+      "status": "dated",
+      "template": "site/office-devotions.njk",
+      "next": "Daily Devotions at /office/devotions/ (or ?date=YYYY-MM-DD / ?YYYY-MM-DD), loading the day's psalms, lessons, and Collect of the Day alongside the short devotion texts."
+    },
+    {
+      "id": "psalter",
+      "label": "The Daily Psalms",
+      "href": "/psalter/",
+      "status": "page",
+      "template": "site/psalter.njk",
+      "dividerBefore": true,
+      "headerBefore": "Reference"
+    },
+    {
+      "id": "references",
+      "label": "Daily Office References",
+      "href": "/office/references/",
+      "status": "page",
+      "template": "site/office-references.njk"
+    },
+    {
+      "id": "holy-days",
+      "label": "Holy Day Readings",
+      "href": "/office/holy-days/",
+      "status": "page",
+      "template": "site/office-holy-days.njk"
+    }
+  ],
+  "lectionary": [
+    {"label": "Upcoming Lectionary", "href": "/lectionary/sunday/"},
+    {"label": "Lectionary by Week", "href": "/lectionary/"},
+    {"label": "Holy Day Lectionary", "href": "/lectionary/holy-days/"}
+  ],
+  "links": [
+    {"label": "BCP Contents", "href": "/contents/"}
+  ],
+  "tools": [
+    {"href": "/faq/", "title": "Frequently Asked Questions", "icon": "fa-question-circle"},
+    {"href": "/preferences/", "title": "Site Preferences", "icon": "fa-cog"}
+  ],
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "offices": ["morning", "evening"],
+      "pages": [
+        {"title": "Traditional collects", "href": "/collects/traditional/"},
+        {"title": "Contemporary collects", "href": "/collects/contemporary/"},
+        {"title": "Canticles", "href": "/canticles/"},
+        {"title": "Traditional prefaces", "href": "/prefaces/traditional/"},
+        {"title": "Contemporary prefaces", "href": "/prefaces/contemporary/"}
+      ]
+    }
+  ]
+}

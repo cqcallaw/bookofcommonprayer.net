@@ -1,0 +1,17 @@
+{# Daily Office Holy Day readings. Filled in by site/assets/site.js from
+   ?id=...&time=M|E using site/lib/liturgy.js. #}
+<div data-office-holy-day-page>
+<h1 data-slot="title">Daily Office Holy Day Readings</h1>
+<div data-slot="week"></div>
+<p data-slot="nav"></p>
+<noscript><p>JavaScript is required to load the readings for this holy day.</p></noscript>
+<div data-slot="missing" hidden></div>
+<div data-holy-day-body>
+  <div id="office-hd-collect" hidden>
+    <h2>The Collect of the Day</h2>
+    <div data-rite="ii" data-slot="collect-ii"></div>
+    <div data-rite="i" data-slot="collect-i"></div>
+  </div>
+  <div id="office-hd-sections"></div>
+</div>
+</div>

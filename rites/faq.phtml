@@ -1,0 +1,53 @@
+<h1><a id="top"></a>Frequently Asked Questions</h1>
+<h3>Top Questions</h3>
+<ul>
+<li><a href="/faq/#bookmarks">How do I bookmark "Today's Office" or the Sunday Lectionary?</a></li>
+<li><a href="/faq/#default">I've set my preferences, but they aren't sticking.</a></li>
+<li><a href="/faq/#timezone">What timezone does the Daily Office use?</a></li>
+<li><a href="/faq/#bibleversion">What Bible translations are available?</a></li>
+<li><a href="/faq/#affiliation">Why are you not using the references used by "X denomination"?</a></li>
+</ul>
+<h3>Questions about the Content</h3>
+<ul>
+<li><a href="/faq/#tables">Why are the tables for finding Easter not included?</a></li>
+<li><a href="/faq/#copyright">Why is there a copyright notice at the bottom of the page?</a></li>
+</ul>
+<h3>Technical Questions</h3>
+<ul>
+<li><a href="/faq/#operate">How does the Online BCP operate?</a></li>
+</ul>
+<hr>
+<h3>Top Questions</h3>
+<p><a id="bookmarks"></a><strong>How do I bookmark "Today's Office" or the Sunday Lectionary?</strong><br>
+Bookmark <a href="/office/today/">/office/today/</a> to jump straight into Morning or Evening Prayer for today's date based on your preferences and local clock. You can also bookmark any office directly — <a href="/office/morning/">Morning Prayer</a>, <a href="/office/noonday/">Noonday Prayer</a>, <a href="/office/order-for-evening/">Order of Worship for the Evening</a>, <a href="/office/evening/">Evening Prayer</a>, <a href="/office/compline/">Compline</a>, <a href="/office/devotions/">Daily Devotions</a>, <a href="/office/readings/">Readings Only</a>, <a href="/psalter/">The Daily Psalms</a>, or <a href="/lectionary/sunday/">Upcoming Sunday's Lectionary</a> — and each will open for today's date automatically. To bookmark a specific date, append <code>?date=YYYY-MM-DD</code> (or use <a href="/office/">Daily Office by Date</a>).<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<p><a id="default"></a><strong>I've set my preferences, but they aren't sticking.</strong><br>
+Your settings on <a href="/preferences/">Site Preferences</a> (Bible translation, Rite I / Rite II, BCP Psalter, RCL / 1979 Lectionary, and font size) are saved in your browser's local storage (<code>localStorage</code>) — this site sets no cookies. Preferences won't persist across Private/Incognito windows, different browsers or devices, or if your browser is configured to clear site data on exit.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<p><a id="timezone"></a><strong>What timezone does the Daily Office use?</strong><br>
+Your own device's local clock and timezone. Earlier versions of this site computed dates on a GMT server and required a timezone offset setting; the current site computes the liturgical calendar directly in your browser, so the day turns over at your local midnight. You can also open any past or future date from <a href="/office/">Daily Office by Date</a>.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<p><a id="bibleversion"></a><strong>What Bible translations are available?</strong><br>
+You can choose your preferred translation on the <a href="/preferences/">Preferences</a> page (NRSV, RSV, NKJV, or KJV, plus the 1979 BCP Psalter option for Psalms in the Daily Office and Lectionary). Readings from the Apocrypha use the RSV when available, and any missing passage falls back to the King James Version. Adding additional translations depends on licensing and clean verse-by-verse text availability.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<p><a id="affiliation"></a><strong>Why are you not using the references used by "X denomination"?</strong><br>
+This site follows the 1979 Episcopal Book of Common Prayer (Daily Office Lectionary, 1979 Sunday Lectionary, and 30-day Psalter) alongside the Revised Common Lectionary. It is an independent resource and is not officially affiliated with any denomination.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<h3>Questions about the Content</h3>
+<p><a id="tables"></a><strong>Why are the tables for finding Easter not included?</strong><br>
+The site calculates Easter and all movable feasts automatically for any year in your browser to determine the appointed <a href="/lectionary/">Lectionary</a> and <a href="/office/">Daily Office</a> readings. For the curious, the Easter calculation uses Dr. Heiner Lichtenberg's algorithm, documented <a target="_blank" rel="noopener" href="https://www.ptb.de/cms/ptb/fachabteilungen/abt4/fb-44/ag-441/darstellung-der-gesetzlichen-zeit/wann-ist-ostern.html">here</a> (article in German). All other movable days are anchored to Easter and Christmas.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<p><a id="copyright"></a><strong>Why is there a copyright notice at the bottom of the page?</strong><br>
+The English text of the 1979 Book of Common Prayer is in the <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Book_of_Common_Prayer#Copyright_status">Public Domain</a>, as is the King James Version of the Bible. The site's templates, stylesheets, scripts, and liturgical data formatting are released under the GNU General Public License, version 3 or later; modern Bible translations displayed on the site (NRSV, RSV, NKJV) remain subject to their publishers' copyrights. See <a href="/copyright/">Copyright Info</a> and the <a href="/copyright_nkjv/">NKJV copyright notice</a> for details.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>
+
+<h3>Technical Questions</h3>
+<p><a id="operate"></a><strong>How does the Online BCP operate?</strong><br>
+bookofcommonprayer.net is a static website built with Eleventy. Liturgical texts, reading schedules, collects, prefaces, canticles, and chapter-level scripture JSON files are served as plain static files with no server-side database, user accounts, or tracking cookies. In your browser, small first-party JavaScript modules compute the church-year calendar for the requested date, look up the appointed citations, and assemble the office, lectionary, or psalms in your chosen translation and rite.<br>
+<a href="/faq/#top"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em></a></p>

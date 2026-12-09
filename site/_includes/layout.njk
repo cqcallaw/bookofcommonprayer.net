@@ -1,0 +1,106 @@
+{# Chrome: this file. Office wording: office.njk and rite-ii.njk. Lectionary: lectionary.njk. Menu entries: site/_data/catalog.json. Styling: assets/site.css. #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# "/" lets a rite link to another rite by slug. A bare "#id" is resolved
+     against this base and opens the home page, so in-page links include their path. #}
+  <base href="/">
+  <title>{{ title or "Book of Common Prayer" }}</title>
+  <meta name="description" content="The online Book of Common Prayer. Daily Office and lectionary readings, and the rites of the 1979 prayer book.">
+  {% if robots %}<meta name="robots" content="{{ robots }}">{% endif %}
+  <link rel="icon" href="/favicon.ico">
+  <link href="/public/fonts/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+  <link href="/public/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/site.css" rel="stylesheet">
+  <script src="/assets/prefs-init.js"></script>
+  {% include "analytics.njk" %}
+</head>
+<body class="body-boxed">
+  <div class="wrapper-body">
+    <div id="header"><a id="theTop"></a>
+      <nav id="nav" class="navbar navbar-inverse">
+        <div class="container">
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="/">
+              <img class="img-responsive" src="/public/themes/bcp/images/bcp_logo.png" alt="Book of Common Prayer">
+            </a>
+          </div>
+          <div class="navbar-collapse collapse">
+            <ul class="nav navbar-nav">
+              <li class="dropdown">
+                <a class="dropdown-toggle" href="/office/today/">Daily Offices</a>
+                <ul class="dropdown-menu">
+                  {% for office in catalog.offices %}
+                  {% if office.href %}
+                  {% if office.dividerBefore %}<li role="separator" class="divider"></li>{% endif %}
+                  {% if office.headerBefore %}<li class="dropdown-header">{{ office.headerBefore }}</li>{% endif %}
+                  <li><a href="{{ office.href }}">{{ office.label }}</a></li>
+                  {% endif %}
+                  {% endfor %}
+                </ul>
+              </li>
+              <li class="dropdown">
+                <a class="dropdown-toggle" href="/lectionary/today/">Lectionary</a>
+                <ul class="dropdown-menu">
+                  {% for item in catalog.lectionary %}
+                  <li><a href="{{ item.href }}">{{ item.label }}</a></li>
+                  {% endfor %}
+                </ul>
+              </li>
+              {% for link in catalog.links %}
+              <li><a href="{{ link.href }}">{{ link.label }}</a></li>
+              {% endfor %}
+            </ul>
+            <ul class="nav navbar-nav navbar-right">
+              {% for tool in catalog.tools %}
+              <li><a href="{{ tool.href }}" title="{{ tool.title }}"><em class="fa {{ tool.icon }}" aria-hidden="true"></em></a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="wrapper-body">
+      <div class="container" id="maincontainer">
+        {{ content | safe }}
+        <p class="back-to-top"><a href="{{ page.url }}#theTop"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em> Back to top</a></p>
+      </div>
+    </div>
+    <div class="section footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-sm-6">
+            <img src="/public/themes/bcp/images/cross.png" alt="">
+            <h3 class="title-xs hr-left text-uppercase">Online Book of Common Prayer</h3>
+          </div>
+          <div class="col-sm-6">
+            <h3 class="title-xs hr-left text-uppercase">Follow</h3>
+            <ul class="list-unstyled">
+              <li><a href="http://www.frmikeseiler.com" target="_blank" rel="noopener"><em class="fa fa-external-link"></em> frmikeseiler.com</a></li>
+            </ul>
+            <h3 class="title-xs hr-left text-uppercase">Support</h3>
+            <ul class="list-unstyled">
+              <li><a href="/donate/"><em class="fa fa-heartbeat"></em> How to Support this site</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section footer-bottom">
+      <div class="container">
+        <p class="copy">2006-{{ "" | buildYear }} &copy; <a href="/copyright/">BookOfCommonPrayer.net</a> All Rights Reserved.</p>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" id="bcp-policy">{{ policy | json | safe }}</script>
+  <script type="module" src="/assets/site.js"></script>
+</body>
+</html>

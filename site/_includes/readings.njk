@@ -1,0 +1,29 @@
+{# Psalms and lessons only. Filled in by site/assets/site.js. #}
+<div data-office-page="readings">
+<h1>Daily Office Readings</h1>
+<h2 data-slot="title"></h2>
+<div data-slot="week"></div>
+<p data-slot="meta"></p>
+<noscript><p>JavaScript is required to load the readings for this date.</p></noscript>
+<div data-slot="missing" hidden></div>
+<div data-office-body>
+<p>Lessons for the morning and the evening are both listed here.</p>
+<p>
+  <a data-anchor="MP" href="/office/readings/#MP">Morning Psalms</a> &nbsp;|&nbsp;
+  <a data-anchor="EP" href="/office/readings/#EP">Evening Psalms</a> &nbsp;|&nbsp;
+  <a data-anchor="OT" href="/office/readings/#OT">Old Testament</a> &nbsp;|&nbsp;
+  <a data-anchor="NT" href="/office/readings/#NT">New Testament</a> &nbsp;|&nbsp;
+  <a data-anchor="G" href="/office/readings/#G">Gospel</a>
+</p>
+<h3 id="MP">The Morning Psalms</h3>
+<div data-slot="morning-psalms"></div>
+<h3 id="EP">The Evening Psalms</h3>
+<div data-slot="evening-psalms"></div>
+<h3 id="OT">The Old Testament</h3>
+<div data-slot="ot"></div>
+<h3 id="NT">The New Testament</h3>
+<div data-slot="nt"></div>
+<h3 id="G">The Gospel</h3>
+<div data-slot="gospel"></div>
+</div>
+</div>

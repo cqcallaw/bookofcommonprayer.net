@@ -1,0 +1,17 @@
+# The November 2026 database dump is not part of the site.
+# It includes RSV, NRSV, and NKJV, so the whole directory stays out of git.
+orig/
+
+# Files left by the editor.
+*.swp
+*~
+
+# Eleventy build and the Bible chapter files it reads.
+# RSV, NRSV, and NKJV must not be committed. The other versions are
+# left out as well so the tree does not gain the chapter dump.
+node_modules/
+_site/
+site/bible/
+
+# Copyrighted Spanish BCP data (1989 Church Pension Fund) stays out of git.
+site/_data/*_es.json

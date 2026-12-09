@@ -1,0 +1,27 @@
+---
+layout: layout.njk
+title: Daily Office by Date
+permalink: /office/
+---
+<h1>Daily Office by Date</h1>
+<p><a href="/office/today/">Today's Office</a></p>
+<form id="date-form" action="/office/">
+  <label for="office-date">Date</label>
+  <input id="office-date" name="date" type="date" required>
+  <button type="submit">Open</button>
+</form>
+<noscript><p>JavaScript is required to compute the liturgical calendar for a chosen date.</p></noscript>
+<div id="office-chooser" hidden>
+  <h2 data-slot="title"></h2>
+  <div data-slot="week"></div>
+  <p data-slot="meta"></p>
+  <ul>
+    <li><a data-office-link="morning" href="/office/morning/">Morning Prayer</a></li>
+    <li><a data-office-link="noonday" href="/office/noonday/">Noonday Prayer</a></li>
+    <li><a data-office-link="order-for-evening" href="/office/order-for-evening/">An Order of Worship for the Evening</a></li>
+    <li><a data-office-link="evening" href="/office/evening/">Evening Prayer</a></li>
+    <li><a data-office-link="compline" href="/office/compline/">Compline</a></li>
+    <li><a data-office-link="devotions" href="/office/devotions/">Daily Devotions for Individuals and Families</a></li>
+    <li><a data-office-link="readings" href="/office/readings/">Daily Office Readings Only</a></li>
+  </ul>
+</div>

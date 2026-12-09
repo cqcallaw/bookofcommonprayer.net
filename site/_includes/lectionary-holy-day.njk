@@ -1,0 +1,24 @@
+{# Lectionary Holy Day readings, collect, and proper preface. Filled in by
+   site/assets/site.js from ?id=...(&year=A|B|C) using site/lib/liturgy.js. #}
+<div data-lectionary-holy-day-page>
+<h1 data-slot="title">Holy Day Lectionary</h1>
+<div data-slot="week"></div>
+<p><strong><span data-lect-type="rcl">Revised Common Lectionary</span><span data-lect-type="1979">1979 Lectionary</span> &nbsp;|&nbsp; <span data-lect-prayer="c">Contemporary</span><span data-lect-prayer="t">Traditional</span> Collect &amp; Preface</strong></p>
+<p data-slot="nav"></p>
+<p data-slot="years" data-lect-type="1979" hidden></p>
+<noscript><p>JavaScript is required to load the lectionary readings for this holy day.</p></noscript>
+<div data-slot="missing" hidden></div>
+<div data-holy-day-body>
+  <div id="lectionary-hd-collect">
+    <h2>The Collect of the Day</h2>
+    <div data-lect-prayer="c" data-slot="collect-c"></div>
+    <div data-lect-prayer="t" data-slot="collect-t"></div>
+  </div>
+  <div id="lectionary-hd-blocks"></div>
+  <div id="lectionary-hd-preface" hidden>
+    <h2>Proper Preface</h2>
+    <div data-lect-prayer="c" data-slot="preface-c"></div>
+    <div data-lect-prayer="t" data-slot="preface-t"></div>
+  </div>
+</div>
+</div>

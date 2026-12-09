@@ -1,0 +1,42 @@
+---
+layout: layout.njk
+title: The Daily Psalms
+permalink: /psalter/
+---
+<h1>The Daily Psalms</h1>
+<p>The thirty-day psalter from the Book of Common Prayer (<a href="/psalter/schedule/">30-day schedule</a>).</p>
+
+<div id="psalter-controls" class="psalter-controls">
+  <form id="psalter-day-form" class="psalter-form" action="/psalter/" method="get">
+    <label for="psalter-day-input">Day</label>
+    <select id="psalter-day-input" name="day">
+      <option value="">-- Day --</option>
+      {% for d in range(1, 31) %}
+      <option value="{{ d }}">Day {{ d }}</option>
+      {% endfor %}
+    </select>
+    <button type="button" id="psalter-prev-day">&laquo; Prev</button>
+    <button type="button" id="psalter-today-btn">Today</button>
+    <button type="button" id="psalter-next-day">Next &raquo;</button>
+  </form>
+  <form id="psalter-num-form" class="psalter-form" action="/psalter/" method="get">
+    <label for="psalter-num-input">Psalm</label>
+    <select id="psalter-num-input" name="psalm">
+      <option value="">-- Psalm --</option>
+      {% for p in range(1, 151) %}
+      <option value="{{ p }}">Psalm {{ p }}</option>
+      {% endfor %}
+    </select>
+  </form>
+</div>
+
+<div id="psalter-time-filter" class="psalter-filter" hidden>
+  <strong>Show:</strong>
+  <button type="button" data-psalter-time="both" aria-pressed="true">Both</button>
+  <button type="button" data-psalter-time="morning" aria-pressed="false">Morning</button>
+  <button type="button" data-psalter-time="evening" aria-pressed="false">Evening</button>
+</div>
+
+<noscript><p>JavaScript is required to load the psalms on this page. View the <a href="/psalter/schedule/">thirty-day schedule</a> for the reading list.</p></noscript>
+
+<div id="psalter-view" data-psalter-page></div>

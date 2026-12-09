@@ -1,0 +1,16 @@
+---
+layout: layout.njk
+title: Lectionary by Week
+permalink: /lectionary/
+---
+<h1>Lectionary by Week</h1>
+<p><a href="/lectionary/sunday/">Upcoming Lectionary</a>. Shows the Revised Common Lectionary or 1979 Lectionary according to your <a href="/preferences/">preferences</a>.</p>
+<form id="lectionary-year-form" action="/lectionary/">
+  <label for="lectionary-year">Year</label>
+  <button type="button" id="lectionary-prev-year" aria-label="Previous year">&larr;</button>
+  <input id="lectionary-year" name="year" type="number" min="1583" max="4099" step="1" required>
+  <button type="button" id="lectionary-next-year" aria-label="Next year">&rarr;</button>
+  <button type="submit">Show</button>
+</form>
+<noscript><p>JavaScript is required to list Sundays for a chosen year.</p></noscript>
+<div id="lectionary-list"></div>

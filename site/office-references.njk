@@ -1,0 +1,16 @@
+---
+layout: layout.njk
+title: Daily Office Lectionary References
+permalink: /office/references/
+---
+<h1>Daily Office Lectionary References</h1>
+<p><a href="/concerning_daily_office/">Concerning the Daily Office</a> &nbsp;|&nbsp; <a href="/office/">Daily Office by Date</a> &nbsp;|&nbsp; <a href="/office/holy-days/">Holy Day Readings</a></p>
+<form id="office-refs-year-form" action="/office/references/">
+  <button type="button" id="office-refs-prev-year">&laquo; Previous Year</button>
+  <label for="office-refs-year" class="sr-only">Year</label>
+  <input id="office-refs-year" name="year" type="number" min="1583" max="4099" required>
+  <button type="submit">Show Year</button>
+  <button type="button" id="office-refs-next-year">Next Year &raquo;</button>
+</form>
+<noscript><p>JavaScript is required to list Daily Office references for a year.</p></noscript>
+<div id="office-refs-list" data-office-refs-page></div>
