@@ -190,11 +190,15 @@ async function fillPassage(node, prefs, fallbackTried = false) {
     }),
   );
   let missing = false;
-  const html = passageText(spec, (version, bookId, chapter) => {
-    const verses = loaded.get(`${version}/${bookId}/${chapter}`);
-    if (!verses) missing = true;
-    return verses;
-  });
+  const html = passageText(
+    spec,
+    (version, bookId, chapter) => {
+      const verses = loaded.get(`${version}/${bookId}/${chapter}`);
+      if (!verses) missing = true;
+      return verses;
+    },
+    { latinTitles: node.dataset.latin === "1" },
+  );
   const body = node.querySelector(".passage-body");
   if (!body) return;
   if (!missing) {
@@ -292,13 +296,6 @@ function renderOfficeHeader(root, day, querySuffix) {
     color
       ? `<h3 class="${escapeHtml(color)}">${escapeHtml(week)}</h3>`
       : `<p><strong>${escapeHtml(week)}</strong></p>`,
-  );
-  setSlotText(
-    root,
-    "meta",
-    day.sunday
-      ? `Week of ${day.sunday}. Daily Office Year ${day.office.year}. Lectionary Year ${day.lectionaryYear || ""}.`
-      : "",
   );
   root.querySelectorAll("[data-office-link]").forEach((link) => {
     link.setAttribute("href", `/office/${link.dataset.officeLink}/${querySuffix}`);
@@ -1055,7 +1052,7 @@ async function wirePsalter(prefs) {
         const ref = String(entry);
         return (
           `<h4>Psalm ${escapeHtml(ref)}</h4>` +
-          `<div class="passage" data-ref="${escapeHtml(ref)}" data-psalm="1" data-kind="psalm">` +
+          `<div class="passage" data-ref="${escapeHtml(ref)}" data-psalm="1" data-latin="1" data-kind="psalm">` +
           `<div class="passage-body"></div></div>`
         );
       })
@@ -1093,7 +1090,7 @@ async function wirePsalter(prefs) {
       view.innerHTML =
         `<h2>Psalm ${state.psalm}</h2>` +
         (navBits.length ? `<p>${navBits.join(" &nbsp;|&nbsp; ")}</p>` : "") +
-        `<div class="passage" data-ref="${state.psalm}" data-psalm="1" data-kind="psalm">` +
+        `<div class="passage" data-ref="${state.psalm}" data-psalm="1" data-latin="1" data-kind="psalm">` +
         `<div class="passage-body"></div></div>`;
       await fillAllPassages(prefs);
       return;

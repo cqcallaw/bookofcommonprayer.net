@@ -220,7 +220,7 @@ export function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-export function passageText(spec, getVerses) {
+export function passageText(spec, getVerses, options = {}) {
   if (!spec || spec.error || !spec.marks || spec.marks.length === 0) {
     return `<p><strong>${escapeHtml(spec?.display ? spec.display : "")}</strong></p>`;
   }
@@ -237,7 +237,8 @@ export function passageText(spec, getVerses) {
       continue;
     }
     const verses = getVerses(spec.version, spec.bookId, mark.chapter) || [];
-    const titleByVerse = spec.isPsalm ? psalmTitlesFor(mark.chapter, spec.version) : null;
+    const titleByVerse =
+      spec.isPsalm && options.latinTitles ? psalmTitlesFor(mark.chapter, spec.version) : null;
     const chosen = verses.filter(
       (verse) => Number(verse.verse) > 0 && verse.verse >= mark.start && verse.verse <= mark.end,
     );
