@@ -1387,6 +1387,7 @@ function wirePreferences(prefs) {
   const sizeInput = document.getElementById("fontSize");
   const sizeValue = document.getElementById("fontSize-value");
   const sizePreview = document.getElementById("fontSize-preview");
+  const resetBtn = document.getElementById("prefs-reset");
   const savedStatus = document.getElementById("prefs-saved");
 
   const updateSizePreview = (rawSize) => {
@@ -1395,29 +1396,22 @@ function wirePreferences(prefs) {
     if (sizePreview) sizePreview.style.fontSize = `${clamped}px`;
   };
 
-  set("bibleVersion", prefs.bibleVersion);
-  set("useBCPDO", prefs.useBCPDO);
-  set("prayerRite", prefs.prayerRite);
-  set("prayerAll", prefs.prayerAll);
-  set("lectionaryType", prefs.lectionaryType);
-  set("lectionaryPrayerType", prefs.lectionaryPrayerType);
-  set("useBCPLect", prefs.useBCPLect);
-  set("fontSize", prefs.fontSize);
-  updateSizePreview(prefs.fontSize);
+  const populate = (values) => {
+    set("bibleVersion", values.bibleVersion);
+    set("useBCPDO", values.useBCPDO);
+    set("prayerRite", values.prayerRite);
+    set("prayerAll", values.prayerAll);
+    set("lectionaryType", values.lectionaryType);
+    set("lectionaryPrayerType", values.lectionaryPrayerType);
+    set("useBCPLect", values.useBCPLect);
+    set("fontSize", values.fontSize);
+    updateSizePreview(values.fontSize);
+  };
 
-  sizeInput?.addEventListener("input", () => {
-    updateSizePreview(sizeInput.value);
-    if (savedStatus) savedStatus.textContent = "";
-  });
-
-  form.addEventListener("change", () => {
-    if (savedStatus) savedStatus.textContent = "";
-  });
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const next = {
-      ...prefs,
+  let current = { ...prefs };
+  const readAndSave = (message = "Saved automatically.") => {
+    current = {
+      ...current,
       bibleVersion: document.getElementById("bibleVersion").value,
       useBCPDO: document.getElementById("useBCPDO").value === "true",
       prayerRite: document.getElementById("prayerRite").value === "true",
@@ -1427,9 +1421,30 @@ function wirePreferences(prefs) {
       useBCPLect: document.getElementById("useBCPLect").value === "true",
       fontSize: Math.max(12, Math.min(28, Number(sizeInput?.value) || 14)),
     };
-    savePrefs(next);
-    applyPrefs(next);
-    if (savedStatus) savedStatus.textContent = "Saved in this browser.";
+    savePrefs(current);
+    applyPrefs(current);
+    if (savedStatus) savedStatus.textContent = message;
+  };
+
+  populate(current);
+
+  sizeInput?.addEventListener("input", () => {
+    updateSizePreview(sizeInput.value);
+    readAndSave();
+  });
+
+  form.addEventListener("change", () => readAndSave());
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    readAndSave();
+  });
+
+  resetBtn?.addEventListener("click", () => {
+    current = { ...defaults };
+    populate(current);
+    savePrefs(current);
+    applyPrefs(current);
+    if (savedStatus) savedStatus.textContent = "Reset to defaults.";
   });
 }
 

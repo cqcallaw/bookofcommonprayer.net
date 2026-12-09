@@ -5,7 +5,7 @@ permalink: /preferences/
 ---
 {% set defaultVersion = translations | selectattr("readerDefault") | first %}
 <h1>Preferences</h1>
-<p>Settings are saved in this browser. {{ defaultVersion.name }} is used by default when available.</p>
+<p>Changes are saved automatically in this browser. {{ defaultVersion.name }} is used by default when available.</p>
 <form id="prefs-form" class="prefs-form">
   <fieldset class="prefs-group">
     <legend>Scripture</legend>
@@ -82,7 +82,7 @@ permalink: /preferences/
   </fieldset>
 
   <div class="prefs-actions">
-    <button type="submit" class="btn btn-primary">Save Preferences</button>
+    <button type="button" id="prefs-reset" class="btn btn-default">Reset to Defaults</button>
     <span id="prefs-saved" class="prefs-saved" role="status" aria-live="polite"></span>
   </div>
 </form>
