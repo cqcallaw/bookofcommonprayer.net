@@ -597,7 +597,100 @@ html[data-prayer-all="1"] [data-when="time"] {
   margin-bottom: 0.25rem;
 }
 
-#prefs-form label,
+.prefs-group {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e0dfdd;
+  background-color: #fbfbfa;
+}
+
+.prefs-group legend {
+  width: auto;
+  margin-bottom: 0.75rem;
+  padding: 0 0.4rem;
+  border: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #171717;
+}
+
+.prefs-field + .prefs-field {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ecebe9;
+}
+
+.prefs-field label {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.prefs-field select {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #ccc;
+  background-color: #fff;
+}
+
+.prefs-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.prefs-check input[type="checkbox"] {
+  margin-top: 0.25rem;
+  flex: 0 0 auto;
+}
+
+.prefs-range-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+.prefs-range-row input[type="range"] {
+  flex: 1 1 auto;
+  cursor: pointer;
+  accent-color: #3498db;
+}
+
+.prefs-range-min {
+  font-size: 12px;
+  font-weight: 700;
+  color: #555;
+}
+
+.prefs-range-max {
+  font-size: 24px;
+  font-weight: 700;
+  color: #555;
+}
+
+.prefs-preview {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid #3498db;
+  background-color: #fff;
+}
+
+.prefs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.prefs-saved {
+  font-weight: 700;
+  color: #07870d;
+}
+
 #search-form label,
 #date-form label {
   display: block;

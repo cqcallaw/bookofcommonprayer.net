@@ -47,7 +47,6 @@ const policy = readPolicy();
 const defaults = {
   bibleVersion: policy.readerDefault,
   prayerRite: false,
-  prayerDayTime: true,
   prayerAll: false,
   lectionaryType: false,
   lectionaryPrayerType: false,
@@ -127,9 +126,8 @@ function upcomingSundayOfIso(iso) {
   return `${utc.getUTCFullYear()}-${pad(utc.getUTCMonth() + 1)}-${pad(utc.getUTCDate())}`;
 }
 
-function officeService(date, prefs) {
-  const morning = prefs.prayerAll ? !!prefs.prayerDayTime : date.getHours() < 12;
-  return morning ? "morning" : "evening";
+function officeService(date) {
+  return date.getHours() < 12 ? "morning" : "evening";
 }
 
 const dataCache = new Map();
@@ -874,10 +872,10 @@ async function wireLectionaryHolyDay(prefs) {
   await fillAllPassages(prefs);
 }
 
-function wireToday(prefs) {
+function wireToday() {
   const path = location.pathname.replace(/\/$/, "");
   const redirects = {
-    "/office/today": () => `/office/${officeService(new Date(), prefs)}/`,
+    "/office/today": () => `/office/${officeService(new Date())}/`,
     "/office/today/morning": () => "/office/morning/",
     "/office/today/evening": () => "/office/evening/",
     "/office/today/noonday": () => "/office/noonday/",
@@ -891,7 +889,7 @@ function wireToday(prefs) {
   }
 }
 
-function wireDateForm(prefs) {
+function wireDateForm() {
   if (document.getElementById("office-chooser")) return;
   const form = document.getElementById("date-form");
   if (!form) return;
@@ -910,7 +908,7 @@ function wireDateForm(prefs) {
       target === "compline" ||
       target === "devotions"
         ? target
-        : officeService(chosen, prefs);
+        : officeService(chosen);
     location.href = `/office/${service}/?date=${iso}`;
   });
 }
@@ -1386,15 +1384,36 @@ function wirePreferences(prefs) {
     if (field.type === "checkbox") field.checked = !!value;
     else field.value = String(value);
   };
+  const sizeInput = document.getElementById("fontSize");
+  const sizeValue = document.getElementById("fontSize-value");
+  const sizePreview = document.getElementById("fontSize-preview");
+  const savedStatus = document.getElementById("prefs-saved");
+
+  const updateSizePreview = (rawSize) => {
+    const clamped = Math.max(12, Math.min(28, Number(rawSize) || 14));
+    if (sizeValue) sizeValue.textContent = `${clamped} px`;
+    if (sizePreview) sizePreview.style.fontSize = `${clamped}px`;
+  };
+
   set("bibleVersion", prefs.bibleVersion);
   set("useBCPDO", prefs.useBCPDO);
   set("prayerRite", prefs.prayerRite);
-  set("prayerDayTime", prefs.prayerDayTime);
   set("prayerAll", prefs.prayerAll);
   set("lectionaryType", prefs.lectionaryType);
   set("lectionaryPrayerType", prefs.lectionaryPrayerType);
   set("useBCPLect", prefs.useBCPLect);
   set("fontSize", prefs.fontSize);
+  updateSizePreview(prefs.fontSize);
+
+  sizeInput?.addEventListener("input", () => {
+    updateSizePreview(sizeInput.value);
+    if (savedStatus) savedStatus.textContent = "";
+  });
+
+  form.addEventListener("change", () => {
+    if (savedStatus) savedStatus.textContent = "";
+  });
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const next = {
@@ -1402,15 +1421,15 @@ function wirePreferences(prefs) {
       bibleVersion: document.getElementById("bibleVersion").value,
       useBCPDO: document.getElementById("useBCPDO").value === "true",
       prayerRite: document.getElementById("prayerRite").value === "true",
-      prayerDayTime: document.getElementById("prayerDayTime").value === "true",
       prayerAll: document.getElementById("prayerAll").checked,
       lectionaryType: document.getElementById("lectionaryType").value === "true",
       lectionaryPrayerType: document.getElementById("lectionaryPrayerType").value === "true",
       useBCPLect: document.getElementById("useBCPLect").value === "true",
-      fontSize: Number(document.getElementById("fontSize").value) || 14,
+      fontSize: Math.max(12, Math.min(28, Number(sizeInput?.value) || 14)),
     };
     savePrefs(next);
-    form.insertAdjacentHTML("beforeend", '<p id="prefs-saved">Saved in this browser.</p>');
+    applyPrefs(next);
+    if (savedStatus) savedStatus.textContent = "Saved in this browser.";
   });
 }
 
@@ -1418,7 +1437,7 @@ const prefs = loadPrefs();
 wireChrome();
 chooseOpeningSentence();
 applyPrefs(prefs);
-wireToday(prefs);
+wireToday();
 wireOfficePage(prefs);
 wireOfficeChooser();
 wireDailyOfficeHolyDay(prefs);
@@ -1427,7 +1446,7 @@ wireLectionaryIndex();
 wireLectionaryHolyDay(prefs);
 wirePsalter(prefs);
 wireOfficeReferences();
-wireDateForm(prefs);
+wireDateForm();
 wireSearch(prefs);
 wirePreferences(prefs);
 

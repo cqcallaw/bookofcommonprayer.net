@@ -4,63 +4,85 @@ title: Preferences
 permalink: /preferences/
 ---
 {% set defaultVersion = translations | selectattr("readerDefault") | first %}
-{% set embedded = translations | selectattr("embedded") | first %}
 <h1>Preferences</h1>
-<p>These are saved in this browser. Pages embed {{ embedded.name }} so they can be read with scripts off. {{ defaultVersion.name }} is the default when that text is on the server.</p>
-<form id="prefs-form">
-  <p><label>Bible version
-    <select id="bibleVersion" name="bibleVersion">
-      {% for version in translations %}
-      <option value="{{ version.id }}"{% if version.readerDefault %} selected{% endif %}{% if version.copyrighted %} data-copyright="1"{% endif %}>{{ version.name }}</option>
-      {% endfor %}
-    </select>
-  </label></p>
-  <p><label>Psalm text in the office
-    <select id="useBCPDO" name="useBCPDO">
-      <option value="false">Bible</option>
-      <option value="true">Book of Common Prayer psalter</option>
-    </select>
-  </label></p>
-  <p><label>Office rite
-    <select id="prayerRite" name="prayerRite">
-      <option value="false">Rite II</option>
-      <option value="true">Rite I</option>
-    </select>
-  </label></p>
-  <p><label>When to show the morning office
-    <select id="prayerDayTime" name="prayerDayTime">
-      <option value="true">Morning is the stored choice</option>
-      <option value="false">Evening is the stored choice</option>
-    </select>
-  </label></p>
-  <p><label><input id="prayerAll" name="prayerAll" type="checkbox"> All readings for the day, and use the stored morning or evening choice instead of the time of day</label></p>
-  <p><label>Sunday lectionary
-    <select id="lectionaryType" name="lectionaryType">
-      <option value="false">Revised Common Lectionary</option>
-      <option value="true">1979 Lectionary</option>
-    </select>
-  </label></p>
-  <p><label>Sunday collect and preface
-    <select id="lectionaryPrayerType" name="lectionaryPrayerType">
-      <option value="false">Contemporary</option>
-      <option value="true">Traditional</option>
-    </select>
-  </label></p>
-  <p><label>Psalm text in the lectionary
-    <select id="useBCPLect" name="useBCPLect">
-      <option value="false">Bible</option>
-      <option value="true">Book of Common Prayer psalter</option>
-    </select>
-  </label></p>
-  <p><label>Text size <input id="fontSize" name="fontSize" type="number" min="12" max="28" value="14"></label></p>
-  <p><button type="submit">Save</button></p>
+<p>Settings are saved in this browser. {{ defaultVersion.name }} is used by default when available.</p>
+<form id="prefs-form" class="prefs-form">
+  <fieldset class="prefs-group">
+    <legend>Scripture</legend>
+    <div class="prefs-field">
+      <label for="bibleVersion">Bible translation</label>
+      <select id="bibleVersion" name="bibleVersion">
+        {% for version in translations %}
+        <option value="{{ version.id }}"{% if version.readerDefault %} selected{% endif %}{% if version.copyrighted %} data-copyright="1"{% endif %}>{{ version.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset class="prefs-group">
+    <legend>Daily Office</legend>
+    <div class="prefs-field">
+      <label for="prayerRite">Office rite</label>
+      <select id="prayerRite" name="prayerRite">
+        <option value="false">Rite II (Contemporary)</option>
+        <option value="true">Rite I (Traditional)</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="useBCPDO">Psalm text in the Daily Office &amp; Daily Psalms</label>
+      <select id="useBCPDO" name="useBCPDO">
+        <option value="false">Selected Bible translation</option>
+        <option value="true">1979 Book of Common Prayer Psalter</option>
+      </select>
+    </div>
+    <div class="prefs-field prefs-check">
+      <label for="prayerAll">
+        <input id="prayerAll" name="prayerAll" type="checkbox">
+        <span>Show all readings for the day in one office (morning &amp; evening psalms and all three lessons)</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="prefs-group">
+    <legend>Sunday &amp; Holy Day Lectionary</legend>
+    <div class="prefs-field">
+      <label for="lectionaryType">Lectionary track</label>
+      <select id="lectionaryType" name="lectionaryType">
+        <option value="false">Revised Common Lectionary (RCL)</option>
+        <option value="true">1979 BCP Lectionary</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="lectionaryPrayerType">Collect &amp; Proper Preface wording</label>
+      <select id="lectionaryPrayerType" name="lectionaryPrayerType">
+        <option value="false">Contemporary</option>
+        <option value="true">Traditional</option>
+      </select>
+    </div>
+    <div class="prefs-field">
+      <label for="useBCPLect">Psalm text in the Lectionary</label>
+      <select id="useBCPLect" name="useBCPLect">
+        <option value="false">Selected Bible translation</option>
+        <option value="true">1979 Book of Common Prayer Psalter</option>
+      </select>
+    </div>
+  </fieldset>
+
+  <fieldset class="prefs-group">
+    <legend>Display</legend>
+    <div class="prefs-field">
+      <label for="fontSize">Text size: <strong id="fontSize-value">14 px</strong></label>
+      <div class="prefs-range-row">
+        <span class="prefs-range-min">A</span>
+        <input id="fontSize" name="fontSize" type="range" min="12" max="28" step="1" value="14">
+        <span class="prefs-range-max">A</span>
+      </div>
+      <p id="fontSize-preview" class="prefs-preview">The Lord is my shepherd; I shall not be in want.</p>
+    </div>
+  </fieldset>
+
+  <div class="prefs-actions">
+    <button type="submit" class="btn btn-primary">Save Preferences</button>
+    <span id="prefs-saved" class="prefs-saved" role="status" aria-live="polite"></span>
+  </div>
 </form>
-{% for language in catalog.languages %}
-{% if language.note %}
-<p>{{ language.note }}
-{% for page in language.pages %}
-<a href="{{ page.href }}">{{ page.title }}</a>{% if not loop.last %} &nbsp;|&nbsp; {% endif %}
-{% endfor %}
-</p>
-{% endif %}
-{% endfor %}
