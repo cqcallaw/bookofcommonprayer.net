@@ -1,5 +1,5 @@
 {
-  "howTo": "Daily Offices in the menu are the entries below that have an href. Morning and evening wording is site/_includes/office.njk. Each is its own page. Spoken Rite II is site/_includes/rite-ii.njk. A new language lists its pages here and adds a template beside office.njk. Lesson citations stay in site/_data/daily_office.json.",
+  "howTo": "Daily Offices in the menu are the entries below that have an href. Morning and evening wording is site/_includes/office.njk. Each is its own page. Spoken Rite II is site/_includes/rite-ii.njk and Rite I is site/_includes/rite-i.njk. Lesson citations stay in site/_data/daily_office.json.",
   "offices": [
     {
       "id": "today",
@@ -39,7 +39,7 @@
       "href": "/office/noonday/",
       "status": "dated",
       "template": "site/office-noonday.njk",
-      "next": "Noonday Prayer at /office/noonday/ (or ?date=YYYY-MM-DD). Three scripture sentences are in the page; scripts show one of them. The four collects stay printed. The Collect of the Day follows, in the selected rite. Spanish Noonday is not on this page."
+      "next": "Noonday Prayer at /office/noonday/ (or ?date=YYYY-MM-DD). Three scripture sentences are in the page; scripts show one of them. The four collects stay printed. The Collect of the Day follows, in the selected rite."
     },
     {
       "id": "order-for-evening",
@@ -63,7 +63,7 @@
       "href": "/office/compline/",
       "status": "dated",
       "template": "site/office-compline.njk",
-      "next": "Compline at /office/compline/ (or ?date=YYYY-MM-DD); /compline/ redirects there. Four scripture sentences are in the page; scripts show one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia is omitted from Ash Wednesday through Holy Saturday. Easter Season, through the Day of Pentecost, adds Alleluia, alleluia, alleluia to the Song of Simeon antiphon. Spanish Compline is not on this page."
+      "next": "Compline at /office/compline/ (or ?date=YYYY-MM-DD); /compline/ redirects there. Four scripture sentences are in the page; scripts show one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia is omitted from Ash Wednesday through Holy Saturday. Easter Season, through the Day of Pentecost, adds Alleluia, alleluia, alleluia to the Song of Simeon antiphon."
     },
     {
       "id": "devotions",
@@ -108,19 +108,5 @@
   "tools": [
     {"href": "/faq/", "title": "Frequently Asked Questions", "icon": "fa-question-circle"},
     {"href": "/preferences/", "title": "Site Preferences", "icon": "fa-cog"}
-  ],
-  "languages": [
-    {
-      "id": "en",
-      "name": "English",
-      "offices": ["morning", "evening"],
-      "pages": [
-        {"title": "Traditional collects", "href": "/collects/traditional/"},
-        {"title": "Contemporary collects", "href": "/collects/contemporary/"},
-        {"title": "Canticles", "href": "/canticles/"},
-        {"title": "Traditional prefaces", "href": "/prefaces/traditional/"},
-        {"title": "Contemporary prefaces", "href": "/prefaces/contemporary/"}
-      ]
-    }
   ]
 }

@@ -12,6 +12,3 @@ orig/
 node_modules/
 _site/
 site/bible/
-
-# Copyrighted Spanish BCP data (1989 Church Pension Fund) stays out of git.
-site/_data/*_es.json

@@ -15,7 +15,6 @@ These parts are outside that grant:
 
 - The English text of the 1979 Book of Common Prayer is in the public domain.
 - Bible translations. The King James Version and the 1979 BCP Psalter are in the public domain. RSV, NRSV, and NKJV are not in this repository and are not covered.
-- Spanish liturgical texts (*El Libro de Oración Común*, 1989 Church Pension Fund copyright) are not in this repository (`site/_data/*_es.json` is gitignored).
 - Bootstrap 3.1.1 (including normalize.css) is under the MIT license. Font Awesome 4.6.2 is MIT for the CSS and the SIL Open Font License 1.1 for the fonts. Open Sans (`public/fonts/open-sans/`) is under the SIL Open Font License 1.1.
 
 ## Build
@@ -91,12 +90,12 @@ The header, footer, and menu are `site/_includes/layout.njk`. Menu entries come 
 
 Morning and evening wording is `site/_includes/office.njk`, `site/_includes/rite-ii.njk`, and `site/_includes/rite-i.njk`. Each office is its own page. Sunday headings are `site/_includes/lectionary.njk`. Lesson lookup and the canticle tables for both rites live in `site/lib/liturgy.js`.
 
-### Offices and other languages
+### Offices
 
 `site/_data/catalog.json` lists the offices and menu structure. An office entry with an `href` appears in the Daily Offices menu. Noonday is `/office/noonday/` (accepting `?date=YYYY-MM-DD`), from `site/_includes/noonday.njk`. The page keeps the three scripture sentences and, when scripts run, shows one of them. The four collects stay printed, with "or this" between them. The Collect of the Day follows, in the rite selected in preferences.
 
 Compline is `/office/compline/` (accepting `?date=YYYY-MM-DD`), from `site/_includes/compline.njk`; `/compline/` redirects there. The page keeps the four scripture sentences and, when scripts run, shows one of them. The four night collects stay printed, and both added prayers stay printed. The Saturday collect is added on Saturday. Alleluia after the Gloria is omitted from Ash Wednesday through Holy Saturday. From Easter Day through the Day of Pentecost, the Song of Simeon antiphon adds "Alleluia, alleluia, alleluia."
 
-## Not in this build
+## Office behavior
 
-Spanish liturgical texts (*El Libro de Oración Común*) are omitted from this repository pending copyright permission. Morning and Evening Prayer are separate pages. Each is Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, closing sentence, and ordinary-time invitatory antiphon, and, when scripts run, shows one of each, chosen on each load. Seasonal and feast invitatory antiphons follow the liturgical date. Sunday, Friday, and Saturday keep their single appointed collect. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Church-year dates are computed live in the browser by `site/lib/calendar.js`.
+Morning and Evening Prayer are separate pages. Each is Rite II unless the preference is Rite I. Both rites are in the same page. Each keeps every opening sentence, weekday collect, prayer for mission, closing sentence, and ordinary-time invitatory antiphon, and, when scripts run, shows one of each, chosen on each load. Seasonal and feast invitatory antiphons follow the liturgical date. Sunday, Friday, and Saturday keep their single appointed collect. Canticle rotation follows that rite's table when all readings are shown; the evening default is the Song of Mary or the Song of Simeon. Church-year dates are computed live in the browser by `site/lib/calendar.js`.

@@ -113,15 +113,15 @@ function easterOs(year) {
   return og + oe;
 }
 
-function ordinaryDetails(language) {
-  const name = language === "EN" ? "Sunday in Ordinary Time" : "Domingo Ordinario";
+function ordinaryDetails() {
+  const name = "Sunday in Ordinary Time";
   const rows = {};
   for (let i = 1; i <= 28; i += 1) {
     rows[String(i)] = { color: "green", name, id: String(i) };
   }
   rows["29"] = {
     color: "white",
-    name: language === "EN" ? "The Feast of Christ the King" : "Fiesta de Cristo Rey",
+    name: "The Feast of Christ the King",
     id: "29",
   };
   // The table the API shipped has these four ids crossed.
@@ -132,222 +132,86 @@ function ordinaryDetails(language) {
   return rows;
 }
 
-function feastDetails(language) {
-  const en = language === "EN";
+function feastDetails() {
   return {
-    "1A": {
-      color: "blue",
-      name: en ? "First Sunday of Advent" : "Primer Domingo de Adviento",
-      id: "1A",
-    },
-    "2A": {
-      color: "blue",
-      name: en ? "Second Sunday of Advent" : "Segundo Domingo de Adviento",
-      id: "2A",
-    },
-    "3A": {
-      color: "rose",
-      name: en ? "Third Sunday of Advent" : "Tercer Domingo de Adviento",
-      id: "3A",
-    },
-    "4A": {
-      color: "blue",
-      name: en ? "Fourth Sunday of Advent" : "Cuarto Domingo de Adviento",
-      id: "4A",
-    },
-    "12-24": { color: "white", name: en ? "Christmas Eve" : "Víspera de Navidad", id: "12-24" },
-    CM: { color: "white", name: en ? "Christmas Day" : "Natividad de Nuestro Señor", id: "CM" },
-    CMII: { color: "white", name: en ? "Christmas Day" : "Natividad de Nuestro Señor", id: "CMII" },
-    CMIII: {
-      color: "white",
-      name: en ? "Christmas Day" : "Natividad de Nuestro Señor",
-      id: "CMIII",
-    },
-    STST: { color: "red", name: en ? "Saint Stephen" : "San Esteban", id: "STST" },
-    STJE: { color: "white", name: en ? "Saint John" : "San Juan", id: "STJE" },
-    HI: { color: "red", name: en ? "The Holy Innocents" : "Los Santos Inocentes", id: "HI" },
-    "12-29": { color: "white", name: en ? "December 29" : "29 de diciembre", id: "12-29" },
-    "12-30": { color: "white", name: en ? "December 30" : "30 de diciembre", id: "12-30" },
-    "12-31": { color: "white", name: en ? "December 31" : "31 de diciembre", id: "12-31" },
-    "1C": {
-      color: "white",
-      name: en ? "First Sunday after Christmas" : "Primer Domingo después del Día de Navidad",
-      id: "1C",
-    },
-    "2C": {
-      color: "white",
-      name: en ? "Second Sunday after Christmas" : "Segundo Domingo después del Día de Navidad",
-      id: "2C",
-    },
-    HN: {
-      color: "white",
-      name: en ? "The Holy Name of Jesus" : "El Santo Nombre de Jesús",
-      id: "HN",
-    },
-    "1-2": { color: "white", name: en ? "January 2" : "2 de enero", id: "1-2" },
-    "1-3": { color: "white", name: en ? "January 3" : "3 de enero", id: "1-3" },
-    "1-4": { color: "white", name: en ? "January 4" : "4 de enero", id: "1-4" },
-    "1-5": { color: "white", name: en ? "January 5" : "5 de enero", id: "1-5" },
-    E: { color: "white", name: en ? "The Epiphany of Christ" : "La Epifanía", id: "E" },
-    "1-7": { color: "white", name: en ? "January 7th" : "Enero 7th", id: "1-7" },
-    "1-8": { color: "white", name: en ? "January 8th" : "Enero 8th", id: "1-8" },
-    "1-9": { color: "white", name: en ? "January 9th" : "Enero 9th", id: "1-9" },
-    "1-10": { color: "white", name: en ? "January 10th" : "Enero 10th", id: "1-10" },
-    "1-11": { color: "white", name: en ? "January 11th" : "Enero 11th", id: "1-11" },
-    "1-12": { color: "white", name: en ? "January 12th" : "Enero 12th", id: "1-12" },
+    "1A": { color: "blue", name: "First Sunday of Advent", id: "1A" },
+    "2A": { color: "blue", name: "Second Sunday of Advent", id: "2A" },
+    "3A": { color: "rose", name: "Third Sunday of Advent", id: "3A" },
+    "4A": { color: "blue", name: "Fourth Sunday of Advent", id: "4A" },
+    "12-24": { color: "white", name: "Christmas Eve", id: "12-24" },
+    CM: { color: "white", name: "Christmas Day", id: "CM" },
+    CMII: { color: "white", name: "Christmas Day", id: "CMII" },
+    CMIII: { color: "white", name: "Christmas Day", id: "CMIII" },
+    STST: { color: "red", name: "Saint Stephen", id: "STST" },
+    STJE: { color: "white", name: "Saint John", id: "STJE" },
+    HI: { color: "red", name: "The Holy Innocents", id: "HI" },
+    "12-29": { color: "white", name: "December 29", id: "12-29" },
+    "12-30": { color: "white", name: "December 30", id: "12-30" },
+    "12-31": { color: "white", name: "December 31", id: "12-31" },
+    "1C": { color: "white", name: "First Sunday after Christmas", id: "1C" },
+    "2C": { color: "white", name: "Second Sunday after Christmas", id: "2C" },
+    HN: { color: "white", name: "The Holy Name of Jesus", id: "HN" },
+    "1-2": { color: "white", name: "January 2", id: "1-2" },
+    "1-3": { color: "white", name: "January 3", id: "1-3" },
+    "1-4": { color: "white", name: "January 4", id: "1-4" },
+    "1-5": { color: "white", name: "January 5", id: "1-5" },
+    E: { color: "white", name: "The Epiphany of Christ", id: "E" },
+    "1-7": { color: "white", name: "January 7th", id: "1-7" },
+    "1-8": { color: "white", name: "January 8th", id: "1-8" },
+    "1-9": { color: "white", name: "January 9th", id: "1-9" },
+    "1-10": { color: "white", name: "January 10th", id: "1-10" },
+    "1-11": { color: "white", name: "January 11th", id: "1-11" },
+    "1-12": { color: "white", name: "January 12th", id: "1-12" },
     "1E": {
       color: "green",
-      name: en
-        ? "First Sunday after the Epiphany: The Baptism of Christ"
-        : "Primer Domingo después de la Epifanía:\nBautismo de Nuestro Señor",
+      name: "First Sunday after the Epiphany: The Baptism of Christ",
       id: "1E",
     },
-    "2E": {
-      color: "green",
-      name: en ? "Second Sunday after the Epiphany" : "Segundo Domingo después de la Epifanía",
-      id: "2E",
-    },
-    "3E": {
-      color: "green",
-      name: en ? "Third Sunday after the Epiphany" : "Tercer Domingo después de la Epifanía",
-      id: "3E",
-    },
-    "4E": {
-      color: "green",
-      name: en ? "Fourth Sunday after the Epiphany" : "Cuarto Domingo después de la Epifanía",
-      id: "4E",
-    },
-    "5E": {
-      color: "green",
-      name: en ? "Fifth Sunday after the Epiphany" : "Quinto Domingo después de la Epifanía",
-      id: "5E",
-    },
-    "6E": {
-      color: "green",
-      name: en ? "Sixth Sunday after the Epiphany" : "Sexto Domingo después de la Epifanía",
-      id: "6E",
-    },
-    "7E": {
-      color: "green",
-      name: en ? "Seventh Sunday after the Epiphany" : "Séptimo Domingo después de la Epifanía",
-      id: "7E",
-    },
-    "8E": {
-      color: "green",
-      name: en ? "Eighth Sunday after the Epiphany" : "Octavo Domingo después de la Epifanía",
-      id: "8E",
-    },
-    LE: {
-      color: "green",
-      name: en ? "Last Sunday after the Epiphany" : "Ultimo Domingo después de la Epifanía",
-      id: "LE",
-    },
-    AW: { color: "purple", name: en ? "Ash Wednesday" : "Miércoles de Ceniza", id: "AW" },
-    "1L": {
-      color: "purple",
-      name: en ? "First Sunday in Lent" : "Primer Domingo en Cuaresmat",
-      id: "1L",
-    },
-    "2L": {
-      color: "purple",
-      name: en ? "Second Sunday in Lent" : "Segundo Domingo en Cuaresma",
-      id: "2L",
-    },
-    "3L": {
-      color: "purple",
-      name: en ? "Third Sunday in Lent" : "Tercer Domingo en Cuaresma",
-      id: "3L",
-    },
-    "4L": {
-      color: "rose",
-      name: en ? "Fourth Sunday in Lent: Laetare Sunday" : "Cuarto Domingo en Cuaresma: Laetare",
-      id: "4L",
-    },
-    "5L": {
-      color: "purple",
-      name: en ? "Fifth Sunday in Lent" : "Quinto Domingo en Cuaresma",
-      id: "5L",
-    },
-    PS: {
-      color: "passion",
-      name: en ? "Palm Sunday: The Passion of Christ" : "Domingo de Pasión: Domingo de Ramos",
-      id: "PS",
-    },
-    "PS-1": { color: "passion", name: en ? "Monday in Passion Week" : "Lunes Santo", id: "PS-1" },
-    "PS-2": { color: "passion", name: en ? "Tuesday in Passion Week" : "Martes Santo", id: "PS-2" },
-    "PS-3": {
-      color: "passion",
-      name: en ? "Wednesday in Passion Week" : "Miércoles Santo",
-      id: "PS-3",
-    },
-    "PS-4": {
-      color: "passion",
-      name: en ? "Thursday in Passion Week" : "Jueves Santo",
-      id: "PS-4",
-    },
-    "PS-5": { color: "passion", name: en ? "Good Friday" : "Viernes Santo", id: "PS-5" },
-    "PS-6": { color: "passion", name: en ? "Holy Saturday" : "Sábado Santo", id: "PS-6" },
-    R: {
-      color: "white",
-      name: en ? "Easter Day: The Resurrection of Christ" : "Día de Pascua",
-      id: "R",
-    },
-    "R-1": { color: "white", name: en ? "Monday in Easter Week" : "Lunes de Pascua", id: "R-1" },
-    "R-2": { color: "white", name: en ? "Tuesday in Easter Week" : "Martes de Pascua", id: "R-2" },
-    "R-3": {
-      color: "white",
-      name: en ? "Wednesday in Easter Week" : "Miércoles de Pascua",
-      id: "R-3",
-    },
-    "R-4": { color: "white", name: en ? "Thursday in Easter Week" : "Jueves de Pascua", id: "R-4" },
-    "R-5": { color: "white", name: en ? "Friday in Easter Week" : "Viernes de Pascua", id: "R-5" },
-    "R-6": { color: "white", name: en ? "Saturday in Easter Week" : "Sábado de Pascua", id: "R-6" },
-    "2R": {
-      color: "white",
-      name: en ? "Second Sunday in Easter" : "Segundo Domingo de Pascua",
-      id: "2R",
-    },
-    "3R": {
-      color: "white",
-      name: en ? "Third Sunday in Easter" : "Tercer Domingo de Pascua",
-      id: "3R",
-    },
-    "4R": {
-      color: "white",
-      name: en ? "Fourth Sunday in Easter" : "Cuarto Domingo de Pascua",
-      id: "4R",
-    },
-    "5R": {
-      color: "white",
-      name: en ? "Fifth Sunday in Easter" : "Quinto Domingo de Pascua",
-      id: "5R",
-    },
-    "6R": {
-      color: "white",
-      name: en ? "Sixth Sunday in Easter" : "Sexto Domingo de Pascua",
-      id: "6R",
-    },
-    AD: { color: "white", name: en ? "The Ascension of Christ" : "Día de la Ascensión", id: "AD" },
-    "7R": {
-      color: "white",
-      name: en ? "Seventh Sunday in Easter" : "Séptimo Domingo de Pascua",
-      id: "7R",
-    },
-    P: { color: "red", name: en ? "The Day of Pentecost" : "Día de Pentecostés", id: "P" },
-    T: { color: "white", name: en ? "Trinity Sunday" : "Domingo de Trinidad", id: "T" },
+    "2E": { color: "green", name: "Second Sunday after the Epiphany", id: "2E" },
+    "3E": { color: "green", name: "Third Sunday after the Epiphany", id: "3E" },
+    "4E": { color: "green", name: "Fourth Sunday after the Epiphany", id: "4E" },
+    "5E": { color: "green", name: "Fifth Sunday after the Epiphany", id: "5E" },
+    "6E": { color: "green", name: "Sixth Sunday after the Epiphany", id: "6E" },
+    "7E": { color: "green", name: "Seventh Sunday after the Epiphany", id: "7E" },
+    "8E": { color: "green", name: "Eighth Sunday after the Epiphany", id: "8E" },
+    LE: { color: "green", name: "Last Sunday after the Epiphany", id: "LE" },
+    AW: { color: "purple", name: "Ash Wednesday", id: "AW" },
+    "1L": { color: "purple", name: "First Sunday in Lent", id: "1L" },
+    "2L": { color: "purple", name: "Second Sunday in Lent", id: "2L" },
+    "3L": { color: "purple", name: "Third Sunday in Lent", id: "3L" },
+    "4L": { color: "rose", name: "Fourth Sunday in Lent: Laetare Sunday", id: "4L" },
+    "5L": { color: "purple", name: "Fifth Sunday in Lent", id: "5L" },
+    PS: { color: "passion", name: "Palm Sunday: The Passion of Christ", id: "PS" },
+    "PS-1": { color: "passion", name: "Monday in Passion Week", id: "PS-1" },
+    "PS-2": { color: "passion", name: "Tuesday in Passion Week", id: "PS-2" },
+    "PS-3": { color: "passion", name: "Wednesday in Passion Week", id: "PS-3" },
+    "PS-4": { color: "passion", name: "Thursday in Passion Week", id: "PS-4" },
+    "PS-5": { color: "passion", name: "Good Friday", id: "PS-5" },
+    "PS-6": { color: "passion", name: "Holy Saturday", id: "PS-6" },
+    R: { color: "white", name: "Easter Day: The Resurrection of Christ", id: "R" },
+    "R-1": { color: "white", name: "Monday in Easter Week", id: "R-1" },
+    "R-2": { color: "white", name: "Tuesday in Easter Week", id: "R-2" },
+    "R-3": { color: "white", name: "Wednesday in Easter Week", id: "R-3" },
+    "R-4": { color: "white", name: "Thursday in Easter Week", id: "R-4" },
+    "R-5": { color: "white", name: "Friday in Easter Week", id: "R-5" },
+    "R-6": { color: "white", name: "Saturday in Easter Week", id: "R-6" },
+    "2R": { color: "white", name: "Second Sunday in Easter", id: "2R" },
+    "3R": { color: "white", name: "Third Sunday in Easter", id: "3R" },
+    "4R": { color: "white", name: "Fourth Sunday in Easter", id: "4R" },
+    "5R": { color: "white", name: "Fifth Sunday in Easter", id: "5R" },
+    "6R": { color: "white", name: "Sixth Sunday in Easter", id: "6R" },
+    AD: { color: "white", name: "The Ascension of Christ", id: "AD" },
+    "7R": { color: "white", name: "Seventh Sunday in Easter", id: "7R" },
+    P: { color: "red", name: "The Day of Pentecost", id: "P" },
+    T: { color: "white", name: "Trinity Sunday", id: "T" },
   };
 }
 
-let detailsEn;
-let detailsEs;
+let cachedDetails;
 
-function sundayDetails(language) {
-  if (language === "EN") {
-    if (!detailsEn) detailsEn = { ...feastDetails("EN"), ...ordinaryDetails("EN") };
-    return detailsEn;
-  }
-  if (!detailsEs) detailsEs = { ...feastDetails("ES"), ...ordinaryDetails("ES") };
-  return detailsEs;
+function sundayDetails() {
+  if (!cachedDetails) cachedDetails = { ...feastDetails(), ...ordinaryDetails() };
+  return cachedDetails;
 }
 
 function copyDetail(row) {
@@ -858,8 +722,7 @@ function secondSunday(calendar) {
 function weekAfterRules(office, calendar) {
   const id = office.do_id != null ? String(office.do_id) : "";
   const sundayId = calendar.sundays?.[calendar.current_sunday] ?? "";
-  let week = copyDetail(sundayDetails("EN")[id] || sundayDetails("EN")[sundayId]);
-  const weekEs = copyDetail(sundayDetails("ES")[id] || sundayDetails("ES")[sundayId]);
+  let week = copyDetail(sundayDetails()[id] || sundayDetails()[sundayId]);
   if (office.do_id === "LE") {
     if (Number(office.do_dow) === 3) {
       week = { color: "purple", name: "Ash Wednesday", id: "AW" };
@@ -875,7 +738,7 @@ function weekAfterRules(office, calendar) {
   let dow = office.do_dow;
   if (dow === "null" || dow == null || dow === "" || !isNumeric(dow)) dow = null;
   else dow = String(dow);
-  return { week, weekEs, dow };
+  return { week, dow };
 }
 
 function parseIso(iso) {
@@ -935,6 +798,5 @@ export function dayRecord(iso) {
       dow: ruled.dow,
     },
     week: ruled.week,
-    weekEs: ruled.weekEs,
   };
 }
