@@ -7,8 +7,7 @@ permalink: /office/
 <p><a href="/office/today/">Today's Office</a></p>
 <form id="date-form" action="/office/">
   <label for="office-date">Date</label>
-  <input id="office-date" name="date" type="date" required>
-  <button type="submit">Open</button>
+  <input id="office-date" name="date" type="date" min="1583-01-01" max="4099-12-31" required>
 </form>
 <noscript><p>JavaScript is required to compute the liturgical calendar for a chosen date.</p></noscript>
 <div id="office-chooser" hidden>

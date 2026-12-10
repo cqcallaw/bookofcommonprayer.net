@@ -512,7 +512,7 @@ function wireOfficeChooser() {
   const input = document.getElementById("office-date");
   const showDate = (iso, query) => {
     const day = dayRecord(iso);
-    if (input) input.value = iso;
+    if (input && input.value !== iso) input.value = iso;
     renderOfficeHeader(chooser, day, query);
     chooser.hidden = false;
   };
@@ -520,12 +520,18 @@ function wireOfficeChooser() {
   showDate(iso, query);
   const form = document.getElementById("date-form");
   if (!form) return;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const chosen = parseIso(new FormData(form).get("date"));
+  const applyDate = (raw) => {
+    const chosen = parseIso(raw);
     if (!chosen) return;
+    const year = Number(chosen.slice(0, 4));
+    if (year < 1583 || year > 4099) return;
     history.replaceState(null, "", `/office/?date=${chosen}`);
     showDate(chosen, `?date=${chosen}`);
+  };
+  input?.addEventListener("change", () => applyDate(input.value));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    applyDate(new FormData(form).get("date"));
   });
 }
 
@@ -894,11 +900,12 @@ function wireDateForm() {
   if (document.getElementById("office-chooser")) return;
   const form = document.getElementById("date-form");
   if (!form) return;
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const iso = parseIso(new FormData(form).get("date"));
+  const input = document.getElementById("office-date");
+  const openDate = (raw) => {
+    const iso = parseIso(raw);
     if (!iso) return;
     const [year, month, day] = iso.split("-").map(Number);
+    if (year < 1583 || year > 4099) return;
     const chosen = new Date(year, month - 1, day, new Date().getHours(), 0, 0);
     const target = form.dataset.target;
     const service =
@@ -911,6 +918,11 @@ function wireDateForm() {
         ? target
         : officeService(chosen);
     location.href = `/office/${service}/?date=${iso}`;
+  };
+  input?.addEventListener("change", () => openDate(input.value));
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    openDate(new FormData(form).get("date"));
   });
 }
 
