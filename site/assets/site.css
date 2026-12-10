@@ -214,23 +214,71 @@ pre {
   text-decoration: underline;
 }
 
+#maincontainer h1 {
+  font-size: 2.35em;
+  margin-top: 0.65em;
+  margin-bottom: 0.35em;
+}
+
+#maincontainer h2 {
+  font-size: 1.9em;
+  margin-top: 0.7em;
+  margin-bottom: 0.4em;
+}
+
+#maincontainer h3 {
+  font-size: 1.55em;
+  margin-top: 0.75em;
+  margin-bottom: 0.4em;
+}
+
+#maincontainer h4 {
+  font-size: 1.25em;
+  margin-top: 0.75em;
+  margin-bottom: 0.4em;
+}
+
+#maincontainer h5 {
+  font-size: 1.05em;
+}
+
+#maincontainer h6 {
+  font-size: 0.9em;
+}
+
+#maincontainer blockquote {
+  font-size: 1.15em;
+}
+
+#maincontainer pre {
+  font-size: 0.93em;
+}
+
+#maincontainer .btn {
+  font-size: 1em;
+}
+
 @media (max-width: 767px) {
   #maincontainer h1 {
-    font-size: 26px;
-    margin-top: 10px;
-    margin-bottom: 8px;
+    font-size: 1.85em;
+    margin-top: 0.45em;
+    margin-bottom: 0.35em;
   }
 
   #maincontainer h2 {
-    font-size: 21px;
-    margin-top: 12px;
-    margin-bottom: 8px;
+    font-size: 1.5em;
+    margin-top: 0.6em;
+    margin-bottom: 0.35em;
   }
 
   #maincontainer h3 {
-    font-size: 19px;
-    margin-top: 12px;
-    margin-bottom: 8px;
+    font-size: 1.35em;
+    margin-top: 0.6em;
+    margin-bottom: 0.35em;
+  }
+
+  #maincontainer h4 {
+    font-size: 1.15em;
   }
 }
 
@@ -238,7 +286,7 @@ pre {
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem 0.5rem;
-  font-size: clamp(13px, 0.9em, 16px);
+  font-size: max(13px, 0.9em);
   line-height: 1.4;
   margin: 0.5rem 0 1rem;
 }
@@ -665,7 +713,7 @@ html[data-prayer-all="1"] [data-when="time"] {
   margin-bottom: 0.75rem;
   padding: 0 0.4rem;
   border: 0;
-  font-size: 16px;
+  font-size: 1.15em;
   font-weight: 700;
   color: #171717;
 }
