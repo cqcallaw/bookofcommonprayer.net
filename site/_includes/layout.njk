@@ -71,7 +71,6 @@
     <div class="wrapper-body">
       <div class="container" id="maincontainer">
         {{ content | safe }}
-        <p class="back-to-top"><a href="{{ page.url }}#theTop"><em class="fa fa-arrow-circle-o-up" aria-hidden="true"></em> Back to top</a></p>
       </div>
     </div>
     <div class="section footer">
@@ -82,13 +81,14 @@
             <h3 class="title-xs hr-left text-uppercase">Online Book of Common Prayer</h3>
           </div>
           <div class="col-sm-6">
-            <h3 class="title-xs hr-left text-uppercase">Follow</h3>
+            <h3 class="title-xs hr-left text-uppercase">About</h3>
             <ul class="list-unstyled">
-              <li><a href="http://www.frmikeseiler.com" target="_blank" rel="noopener"><em class="fa fa-external-link"></em> frmikeseiler.com</a></li>
+              <li>Founded by Fr. Mike Seiler (<a href="http://www.frmikeseiler.com" target="_blank" rel="noopener">frmikeseiler.com <em class="fa fa-external-link" aria-hidden="true"></em></a>)</li>
+              <li>Maintained by Caleb Callaway (<a href="mailto:cqcallaw@gmail.com">cqcallaw@gmail.com</a>)</li>
             </ul>
             <h3 class="title-xs hr-left text-uppercase">Support</h3>
             <ul class="list-unstyled">
-              <li><a href="/donate/"><em class="fa fa-heartbeat"></em> How to Support this site</a></li>
+              <li><a href="/donate/"><em class="fa fa-heartbeat" aria-hidden="true"></em> How to Support this site</a></li>
             </ul>
           </div>
         </div>
@@ -96,6 +96,7 @@
     </div>
     <div class="section footer-bottom">
       <div class="container">
+        <a class="footer-top-link" href="{{ page.url }}#theTop" aria-label="Back to top" title="Back to top"><em class="fa fa-angle-up" aria-hidden="true"></em></a>
         <p class="copy">2006-{{ "" | buildYear }} &copy; <a href="/copyright/">BookOfCommonPrayer.net</a> All Rights Reserved.</p>
       </div>
     </div>

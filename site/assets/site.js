@@ -267,8 +267,9 @@ function wireChrome() {
     });
   });
   if (location.search) {
-    const back = document.querySelector(".back-to-top a");
-    if (back) back.setAttribute("href", `${location.pathname}${location.search}#theTop`);
+    document.querySelectorAll(".footer-top-link").forEach((link) => {
+      link.setAttribute("href", `${location.pathname}${location.search}#theTop`);
+    });
   }
 }
 
