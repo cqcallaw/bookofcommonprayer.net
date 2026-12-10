@@ -624,7 +624,7 @@ function wireLectionaryIndex() {
 
   const renderYear = (year) => {
     const safeYear = Math.max(1583, Math.min(4099, Number(year) || new Date().getFullYear()));
-    if (input) input.value = String(safeYear);
+    if (input && input.value !== String(safeYear)) input.value = String(safeYear);
     const items = [];
     let lastYear = "";
     const cursor = new Date(Date.UTC(safeYear, 0, 1));
@@ -650,18 +650,32 @@ function wireLectionaryIndex() {
   const initialYear = paramYear >= 1583 && paramYear <= 4099 ? paramYear : new Date().getFullYear();
   renderYear(initialYear);
 
+  let currentYear = initialYear;
   const navigateYear = (nextYear) => {
-    const clamped = Math.max(1583, Math.min(4099, nextYear));
+    const clamped = Math.max(1583, Math.min(4099, Math.trunc(nextYear)));
+    currentYear = clamped;
     history.replaceState(null, "", `/lectionary/?year=${clamped}`);
     renderYear(clamped);
   };
 
+  input?.addEventListener("input", () => {
+    const raw = input.value.trim();
+    if (!/^\d{4}$/.test(raw)) return;
+    const year = Number(raw);
+    if (year < 1583 || year > 4099 || year === currentYear) return;
+    navigateYear(year);
+  });
+  input?.addEventListener("change", () => {
+    const year = Number(input.value);
+    if (Number.isFinite(year) && year > 0) navigateYear(year);
+  });
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    navigateYear(Number(input?.value));
+    const year = Number(input?.value);
+    if (Number.isFinite(year) && year > 0) navigateYear(year);
   });
-  prevBtn?.addEventListener("click", () => navigateYear((Number(input?.value) || initialYear) - 1));
-  nextBtn?.addEventListener("click", () => navigateYear((Number(input?.value) || initialYear) + 1));
+  prevBtn?.addEventListener("click", () => navigateYear(currentYear - 1));
+  nextBtn?.addEventListener("click", () => navigateYear(currentYear + 1));
 }
 
 function formatHolyDayId(id) {
@@ -1294,7 +1308,7 @@ async function wireOfficeReferences() {
 
   const renderYear = (year) => {
     const safeYear = Math.max(1583, Math.min(4099, Number(year) || new Date().getFullYear()));
-    if (input) input.value = String(safeYear);
+    if (input && input.value !== String(safeYear)) input.value = String(safeYear);
     document.title = `Daily Office References — ${safeYear}`;
 
     const weeks = [];
@@ -1374,18 +1388,32 @@ async function wireOfficeReferences() {
   const initialYear = paramYear >= 1583 && paramYear <= 4099 ? paramYear : new Date().getFullYear();
   renderYear(initialYear);
 
+  let currentYear = initialYear;
   const navigateYear = (nextYear) => {
-    const clamped = Math.max(1583, Math.min(4099, nextYear));
+    const clamped = Math.max(1583, Math.min(4099, Math.trunc(nextYear)));
+    currentYear = clamped;
     history.replaceState(null, "", `/office/references/?year=${clamped}`);
     renderYear(clamped);
   };
 
+  input?.addEventListener("input", () => {
+    const raw = input.value.trim();
+    if (!/^\d{4}$/.test(raw)) return;
+    const year = Number(raw);
+    if (year < 1583 || year > 4099 || year === currentYear) return;
+    navigateYear(year);
+  });
+  input?.addEventListener("change", () => {
+    const year = Number(input.value);
+    if (Number.isFinite(year) && year > 0) navigateYear(year);
+  });
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
-    navigateYear(Number(input?.value));
+    const year = Number(input?.value);
+    if (Number.isFinite(year) && year > 0) navigateYear(year);
   });
-  prevBtn?.addEventListener("click", () => navigateYear((Number(input?.value) || initialYear) - 1));
-  nextBtn?.addEventListener("click", () => navigateYear((Number(input?.value) || initialYear) + 1));
+  prevBtn?.addEventListener("click", () => navigateYear(currentYear - 1));
+  nextBtn?.addEventListener("click", () => navigateYear(currentYear + 1));
 }
 
 function wirePreferences(prefs) {
