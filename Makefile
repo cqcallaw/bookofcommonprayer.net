@@ -1,4 +1,4 @@
-DEPLOY_HOST ?= root@165.232.158.28
+DEPLOY_HOST ?= root@www.bookofcommonprayer.net
 DEPLOY_PATH ?= /var/www/bookofcommonprayer.net
 RSYNC_FLAGS ?= -az --delete --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r --info=stats2
 

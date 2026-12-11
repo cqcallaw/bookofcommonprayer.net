@@ -86,3 +86,17 @@ A dated pass through this list is written under a `## Checks` heading below, wit
 - **Cookies and sessions**: Pass — no server sessions or `PHPSESSID` cookies. Preferences live in `localStorage` (`bcp.prefs`) and hold no secrets.
 - **Data access & client DOM sinks**: Pass — read-only static site with no database or admin login. All dynamic `innerHTML` paths escape untrusted strings via `escapeHtml()`, `loadChapter()` validates `version` (`/^[A-Za-z0-9_-]+$/`) and integer `bookId`/`chapter`, and external `target="_blank"` links carry `rel="noopener"`.
 - **Front-end copies**: Pass — AngularJS 1.5.5, jQuery 2.2.3, Bootstrap JS, Guzzle, Bugsnag, and proprietary Z-Theme CSS are removed. Ships only Bootstrap 3.1.1 CSS (MIT), Font Awesome 4.6.2 (MIT/OFL-1.1), self-hosted Open Sans (OFL-1.1), and first-party ES modules. `npm audit --omit=dev` reports 0 vulnerabilities.
+
+### 2026-12-10 — Production cutover verification (`https://www.bookofcommonprayer.net`)
+
+- **Host**: `https://www.bookofcommonprayer.net` (DigitalOcean Droplet, Ubuntu 26.04.1 LTS, `165.232.158.28` / `2604:a880:4:1d0:0:4:283:3000`, Nginx 1.28.3, UFW allowing only 22/80/443, SSH key-only with `PermitRootLogin prohibit-password`, `unattended-upgrades` active).
+- **Revision**: `master` (`a5db285`).
+- **Runtime**: Pass — pure static files served from `/var/www/bookofcommonprayer.net` (synced from `_site/` only); PHP, MariaDB, Node, and legacy webroot files are absent.
+- **Errors and headers**: Pass — verified via `curl` against live production:
+  - HTTP/2, `Server: nginx` (version hidden), `gzip` compression, and `Cache-Control: max-age=2592000` on `/bible/`.
+  - All five security headers present on HTML and asset responses: `Strict-Transport-Security: max-age=31536000; includeSubDomains`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, and strict first-party `Content-Security-Policy` (`frame-ancestors 'none'`).
+  - Missing pages return `404` with custom `/404.html`; requests omitting the `Accept` header return `200 OK` with no warnings or paths.
+- **HTTPS**: Pass — ECDSA Let's Encrypt cert valid through `2027-03-10` covering `bookofcommonprayer.net` and `www.bookofcommonprayer.net`; `certbot renew --dry-run` passed with `systemctl reload nginx` deploy hook and `certbot.timer` enabled. Single-hop `301` redirects verified from `http://bookofcommonprayer.net/`, `http://www.bookofcommonprayer.net/...`, and `https://bookofcommonprayer.net/...` (with HSTS) to `https://www.bookofcommonprayer.net/...`; spoofed `Host: evil.example` is never echoed.
+- **Files the web server must not serve**: Pass — verified `404` on `/system/cfg/config.php`, `/vendor/composer/installed.json`, `/controllers/`, `/api/search.php`, and `/bugsnag/`; `403` on `/.git/config` and `/.htaccess_old`.
+- **Cookies, sessions, data access, front-end copies**: Pass (unchanged from 2026-12-08 audit).
+- **Open items**: None.
